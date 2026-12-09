@@ -21,10 +21,8 @@ a{color:inherit}
 
 /* HERO */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff;background:#6EB5FF;transition:background-color 650ms cubic-bezier(.4,0,.2,1)}
-.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.4;background-size:200px 200px;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E")}
-.ghost{position:absolute;left:0;right:0;top:18%;z-index:2;display:flex;justify-content:center;pointer-events:none;user-select:none;
-font-family:'Anton',sans-serif;font-size:clamp(90px,26vw,360px);line-height:1;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.4;background-size:200px 200px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+.ghost{position:absolute;left:0;right:0;top:18%;z-index:2;display:flex;justify-content:center;pointer-events:none;user-select:none;font-family:'Anton',sans-serif;font-size:clamp(90px,26vw,360px);line-height:1;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
 .nav{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px 20px}
 .brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none}
 .nav ul{display:none;list-style:none;margin:0;padding:0;gap:28px;font-size:14px;font-weight:500}
@@ -34,18 +32,14 @@ font-family:'Anton',sans-serif;font-size:clamp(90px,26vw,360px);line-height:1;te
 .nav .join:hover{background:rgba(255,255,255,.18)}
 @media(min-width:760px){.nav{padding:26px 32px}.nav ul{display:flex}}
 .stage{position:absolute;inset:0;z-index:3}
-.fig{position:absolute;aspect-ratio:.6/1;transform:translateX(-50%);transition:transform 650ms cubic-bezier(.4,0,.2,1),filter 650ms cubic-bezier(.4,0,.2,1),opacity 650ms cubic-bezier(.4,0,.2,1),left 650ms cubic-bezier(.4,0,.2,1);will-change:transform,filter,opacity}
+.fig{position:absolute;aspect-ratio:.6/1;transform:translateX(-50%);transition:transform 650ms cubic-bezier(.4,0,.2,1),filter 650ms cubic-bezier(.4,0,.2,1),opacity 650ms cubic-bezier(.4,0,.2,1),left 650ms cubic-bezier(.4,0,.2,1),height 650ms cubic-bezier(.4,0,.2,1),bottom 650ms cubic-bezier(.4,0,.2,1)}
 .fig .art{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .fig svg{width:100%;height:100%;overflow:visible}
 .fig[data-role=center]{left:50%;height:60%;bottom:22%;transform:translateX(-50%) scale(1.25);z-index:20}
 .fig[data-role=left]{left:20%;height:16%;bottom:32%;filter:blur(2px);opacity:.85;z-index:10}
 .fig[data-role=right]{left:80%;height:16%;bottom:32%;filter:blur(2px);opacity:.85;z-index:10}
 .fig[data-role=back]{left:50%;height:13%;bottom:32%;filter:blur(4px);z-index:5}
-@media(min-width:640px){
-.fig[data-role=center]{height:84%;bottom:4%;transform:translateX(-50%) scale(1.5)}
-.fig[data-role=left]{left:28%;height:28%;bottom:14%}
-.fig[data-role=right]{left:72%;height:28%;bottom:14%}
-.fig[data-role=back]{height:22%;bottom:14%}}
+@media(min-width:640px){.fig[data-role=center]{height:84%;bottom:4%;transform:translateX(-50%) scale(1.5)}.fig[data-role=left]{left:28%;height:28%;bottom:14%}.fig[data-role=right]{left:72%;height:28%;bottom:14%}.fig[data-role=back]{height:22%;bottom:14%}}
 .copy{position:absolute;left:20px;bottom:24px;z-index:60;max-width:330px}
 .copy h2{margin:0 0 10px;font-size:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .copy p{display:none;margin:0 0 20px;font-size:14px;line-height:1.6;opacity:.92}
@@ -53,7 +47,7 @@ font-family:'Anton',sans-serif;font-size:clamp(90px,26vw,360px);line-height:1;te
 .ctrls button{width:48px;height:48px;border-radius:50%;background:transparent;border:2px solid #fff;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform 150ms,background-color 150ms}
 .ctrls button:hover{transform:scale(1.08);background:rgba(255,255,255,.14)}
 .ctrls svg{width:24px;height:24px}
-.discover{position:absolute;right:20px;bottom:24px;z-index:60;display:flex;align-items:center;gap:6px;font-family:'Anton',sans-serif;font-size:clamp(20px,4vw,52px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;text-decoration:none;opacity:.95;transition:opacity .2s}
+.discover{position:absolute;right:20px;bottom:24px;z-index:60;display:flex;align-items:center;gap:6px;font-family:'Anton',sans-serif;font-size:clamp(20px,4vw,52px);line-height:1;letter-spacing:-.01em;text-decoration:none;opacity:.96}
 .discover:hover{opacity:1}
 .discover svg{width:22px;height:22px}
 @media(min-width:640px){.copy{left:96px;bottom:80px}.copy h2{font-size:22px}.copy p{display:block}.ctrls button{width:64px;height:64px}.discover{right:40px;bottom:80px}.discover svg{width:32px;height:32px}}
@@ -148,9 +142,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <h2 class="title">Learn. Enjoy. Speak up.</h2>
     <div class="pillars">
-      <article class="pillar"><h3>Learn</h3><p>Build skills that your lectures don’t cover.</p><ul><li>Study circles and peer tutoring</li><li>Workshops on CVs, research and public speaking</li><li>Talks from alumni and guest speakers</li></ul></article>
-      <article class="pillar"><h3>Entertain</h3><p>Take a break with people who like the same things you do.</p><ul><li>Game nights and tournaments</li><li>Talent shows and open mic</li><li>Seasonal festivals on campus</li></ul></article>
-      <article class="pillar"><h3>Communicate</h3><p>Get comfortable saying what you think.</p><ul><li>Debate and discussion sessions</li><li>Language exchange tables</li><li>Presentation practice with feedback</li></ul></article>
+      <article class="pillar"><h3>Learn</h3><p>Build skills that your lectures don’t cover.</p><ul><li>Study circles and peer tutoring</li><li>Workshops on CVs, research and public speaking</li><li>Tools for time and stress management</li></ul></article>
+      <article class="pillar"><h3>Entertain</h3><p>Take a break with people who like the same things you do.</p><ul><li>Game nights and tournaments</li><li>Talent shows and open mic</li><li>Seasonal socials and student trips</li></ul></article>
+      <article class="pillar"><h3>Communicate</h3><p>Get comfortable saying what you think.</p><ul><li>Debate and discussion sessions</li><li>Language exchange tables</li><li>Presentation practice in small groups</li></ul></article>
     </div>
   </div>
 </section>
@@ -175,12 +169,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p class="lead">Tell us who you are and what you’d like to try. We’ll reply with the next meeting time.</p>
       <p class="follow">Follow what we’re up to</p>
       <div class="social">
-        <a href="https://www.instagram.com/awakeningclubreli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</a>
-        <a href="https://www.facebook.com/share/1AG7DXRQg5/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5c0-.3.2-.5.5-.5H15z"/></svg>Facebook</a>
-        <a href="https://www.tiktok.com/@awakeningclub02" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.7 2.2 4.5 5 4.8"/></svg>TikTok</a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>YouTube</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>LinkedIn</a>
-        <a href="mailto:awakeningclub@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>awakeningclub@gmail.com</a>
+        <a href="https://www.instagram.com/awakeningclubreli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a href="https://www.facebook.com/share/1AG7DXRQg5/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1z"/></svg>Facebook</a>
+        <a href="https://www.tiktok.com/@awakeningclub02" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c1 3 3 4 5 4v4c-2 0-4-.7-5-1.7V15a7 7 0 1 1-7-7c.3 0 .7 0 1 .1v4A3 3 0 1 0 12 15V3h4z"/></svg>TikTok</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>YouTube</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M10 21V9h4v2c1-1.5 2.5-2.5 4.5-2.5 3 0 4.5 2 4.5 5.5V21h-4v-6c0-2-.7-3-2.2-3-1.7 0-2.8 1.2-2.8 3.5V21z"/></svg>LinkedIn</a>
+        <a href="mailto:awakeningclub02@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
       </div>
     </div>
     <div>
@@ -202,49 +196,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 (function(){
 var DATA=[
- {bg:'#6EB5FF',panel:'#8DC4FF',t:'Learn together',p:'Weekly workshops, study circles and peer tutoring led by students who have been where you are.',
-  svg:'<path d="M50 150V80c20-14 40-14 50 0 10-14 30-14 50 0v70c-20-14-40-14-50 0-10-14-30-14-50 0z" fill="#fff"/><path d="M100 80v70" stroke="#1D1B2A" stroke-width="5"/><circle cx="100" cy="42" r="14" fill="#1D1B2A"/><path d="M70 60h60l-30-14z" fill="#1D1B2A"/>'},
- {bg:'#F4845F',panel:'#F79B7F',t:'Enjoy campus life',p:'Game nights, open mic and festivals. Come for the fun and stay for the people.',
-  svg:'<path d="M100 20l16 40 44 4-33 29 10 43-37-23-37 23 10-43-33-29 44-4z" fill="#fff"/><circle cx="100" cy="100" r="9" fill="#1D1B2A"/><rect x="92" y="108" width="16" height="42" rx="8" fill="#1D1B2A"/>'},
- {bg:'#6BBF7A',panel:'#85CC92',t:'Speak with confidence',p:'Debates, language tables and presentation practice in a room that wants you to do well.',
-  svg:'<path d="M30 40h100a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H80l-24 22v-22H30a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z" fill="#fff"/><path d="M90 112h86a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-14v18l-22-18H90a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z" fill="#1D1B2A"/><circle cx="60" cy="77" r="6" fill="#1D1B2A"/><circle cx="85" cy="77" r="6" fill="#1D1B2A"/><circle cx="110" cy="77" r="6" fill="#1D1B2A"/>'},
- {bg:'#E882B4',panel:'#ED9DC4',t:'Grow with a community',p:'Meet people from every faculty and year. Friendships made here carry past graduation.',
-  svg:'<path d="M100 170V90" stroke="#1D1B2A" stroke-width="8" stroke-linecap="round"/><path d="M100 110C60 110 40 85 40 55c35 0 60 20 60 55z" fill="#fff"/><path d="M100 90c0-35 25-55 60-55 0 30-20 55-60 55z" fill="#fff"/><rect x="60" y="165" width="80" height="14" rx="7" fill="#1D1B2A"/>'}
+ {bg:'#6EB5FF',panel:'#8DC4FF',t:'Learn together',p:'Weekly workshops, study circles and peer tutoring led by students who have been where you are.',svg:'<path d="M50 150V80c20-14 40-14 50 0 10-14 30-14 50 0v70c-20-14-40-14-50 0-10-14-30-14-50 0z" fill="#fff"/><path d="M100 80v70" stroke="#1D1B2A" stroke-width="5"/><circle cx="100" cy="42" r="18" fill="#F79B7F"/><path d="M82 42h36" stroke="#1D1B2A" stroke-width="4"/><circle cx="92" cy="38" r="2" fill="#1D1B2A"/><circle cx="108" cy="38" r="2" fill="#1D1B2A"/><path d="M92 48q8 6 16 0" fill="none" stroke="#1D1B2A" stroke-width="3"/>'},
+ {bg:'#F4845F',panel:'#F79B7F',t:'Enjoy campus life',p:'Game nights, open mic and festivals. Come for the fun and stay for the people.',svg:'<path d="M100 20l16 40 44 4-33 29 10 43-37-23-37 23 10-43-33-29 44-4z" fill="#fff"/><circle cx="100" cy="100" r="9" fill="#1D1B2A"/><rect x="92" y="108" width="16" height="42" rx="8" fill="#1D1B2A"/>'},
+ {bg:'#6BBF7A',panel:'#85CC92',t:'Speak with confidence',p:'Debates, language tables and presentation practice in a room that wants you to do well.',svg:'<path d="M30 40h100a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H80l-24 22v-22H30a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z" fill="#fff"/><path d="M90 112h86a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-26v22l-24-22H90a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z" fill="#1D1B2A"/>'},
+ {bg:'#E882B4',panel:'#ED9DC4',t:'Grow with a community',p:'Meet people from every faculty and year. Friendships made here carry past graduation.',svg:'<path d="M100 170V90" stroke="#1D1B2A" stroke-width="8" stroke-linecap="round"/><path d="M100 110C60 110 40 85 40 55c35 0 60 20 60 55z" fill="#fff"/><path d="M100 90c0-35 25-55 60-55 0 30-25 55-60 55z" fill="#fff"/>'}
 ];
 var N=DATA.length,active=0,busy=false;
 var stage=document.getElementById('stage'),hero=document.querySelector('.hero');
-var els=DATA.map(function(d){
-  var f=document.createElement('div');f.className='fig';
-  f.innerHTML='<div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+d.svg+'</svg></div>';
-  stage.appendChild(f);return f;
-});
-function render(){
-  var roles={};roles[active]='center';roles[(active+N-1)%N]='left';roles[(active+1)%N]='right';roles[(active+2)%N]='back';
-  els.forEach(function(el,i){el.setAttribute('data-role',roles[i]);});
-  var d=DATA[active];
-  hero.style.backgroundColor=d.bg;
-  document.getElementById('slideTitle').textContent=d.t;
-  document.getElementById('slideText').textContent=d.p;
-}
-function go(dir){
-  if(busy)return;busy=true;
-  active=dir==='next'?(active+1)%N:(active+N-1)%N;
-  render();setTimeout(function(){busy=false},650);
-}
+var els=DATA.map(function(d){var f=document.createElement('div');f.className='fig';f.innerHTML='<div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+d.svg+'</svg></div>';stage.appendChild(f);return f;});
+function render(){var roles={};roles[active]='center';roles[(active+N-1)%N]='left';roles[(active+1)%N]='right';roles[(active+2)%N]='back';els.forEach(function(el,i){el.setAttribute('data-role',roles[i]);});var d=DATA[active];hero.style.backgroundColor=d.bg;document.getElementById('slideTitle').textContent=d.t;document.getElementById('slideText').textContent=d.p;}
+function go(dir){if(busy)return;busy=true;active=dir==='next'?(active+1)%N:(active+N-1)%N;render();setTimeout(function(){busy=false},650);}
 document.getElementById('next').onclick=function(){go('next')};
 document.getElementById('prev').onclick=function(){go('prev')};
-document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight')go('next');if(e.key==='ArrowLeft')go('prev');
-});
-render();
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go('next');if(e.key==='ArrowLeft')go('prev');});render();
 
-document.getElementById('joinForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var n=document.getElementById('n').value,em=document.getElementById('e').value,i=document.getElementById('i').value;
-  var body='Name: '+n+'\nEmail: '+em+'\nInterested in: '+i;
-  window.location.href='mailto:awakeningclub@gmail.com?subject='+encodeURIComponent('Join Awakening Club')+'&body='+encodeURIComponent(body);
-  document.getElementById('msg').textContent='Thanks, '+n.split(' ')[0]+'. Send the email that just opened to finish your request.';
-});
+document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('n').value,em=document.getElementById('e').value,i=document.getElementById('i').value;var body='Name: '+n+'\nEmail: '+em+'\nInterested in: '+i;window.location.href='mailto:awakeningclub02@gmail.com?subject='+encodeURIComponent('Join Awakening Club')+'&body='+encodeURIComponent(body);document.getElementById('msg').textContent='Thanks, '+n.split(' ')[0]+'. Send the email that just opened to finish your request.';});
 })();
 </script>
 </body>
