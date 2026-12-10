@@ -38,7 +38,35 @@ section{padding:82px 0}h2.title{font-family:'Anton',sans-serif;font-weight:400;f
 </main>
 <footer><div class="wrap"><span>© 2026 Awakening Club</span><span>Run by students, open to every student.</span></div></footer>
 <script>
-document.querySelector('#joinForm').addEventListener('submit',function(e){e.preventDefault();var name=document.querySelector('#n').value,email=document.querySelector('#e').value,interest=document.querySelector('#i').value;var subject=encodeURIComponent('Join Awakening Club');var body=encodeURIComponent('Full name: '+name+'\nStudent email: '+email+'\nInterested in: '+interest);window.location.href='mailto:awakeningclub02@gmail.com?subject='+subject+'&body='+body;document.querySelector('#msg').textContent='Opening your email app…';});
+const SB_URL = 'https://doyznzjijczovnzacyzo.supabase.co';
+const SB_KEY = 'sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU';
+const form = document.querySelector('#joinForm');
+const msg = document.querySelector('#msg');
+msg.textContent = '';
+
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  msg.textContent = 'Sending…';
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/join_requests', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.querySelector('#n').value,
+        email: document.querySelector('#e').value,
+        interest: document.querySelector('#i').value
+      })
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    msg.textContent = 'Thanks! We received your request.';
+  } catch (err) {
+    msg.textContent = 'Sorry, it failed. Please email awakeningclub02@gmail.com';
+  }
+  button.disabled = false;
+});
 </script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
