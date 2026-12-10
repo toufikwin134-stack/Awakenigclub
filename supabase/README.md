@@ -1,11 +1,11 @@
 # Supabase resources page setup
 
-The static site now has a resource hub at `resources.html`. It lists published lessons, presentations, and exams. Admins sign in with Supabase Auth and can publish a title, description, and a link to the resource, or delete an entry.
+The static site has a resource hub at `resources.html`. It lists lessons, presentations, and exams. Approved admins can sign in and upload PDF, PPTX, or DOCX files (maximum 50 MB), and delete resources. Visitors can download published files.
 
-## Configure the database
+## Configure the database and storage
 
 1. In the Supabase project configured in `resources.html`, open **SQL Editor**.
-2. Run the contents of [`setup.sql`](setup.sql).
+2. Run the contents of [`setup.sql`](setup.sql). This creates or upgrades the tables, configures the public `club-resources` bucket with a 50 MB file limit and accepted MIME types, and applies policies that restrict uploads/deletes and publishing/deleting records to approved admins.
 3. In **Authentication → Users**, create an account for each site administrator (email/password; do not enable public sign-ups just for this page).
 4. Copy the admin user's UUID and, in SQL Editor, run:
 
@@ -15,8 +15,8 @@ The static site now has a resource hub at `resources.html`. It lists published l
 
    Only users explicitly added to `admin_users` can publish or delete. Never add an untrusted user's ID.
 
-## Publish resources
+## Upload resources
 
-Open `resources.html` on the deployed website, sign in using an approved admin account, and submit the resource type, title, and an `https://` or `http://` link. The linked file should be hosted somewhere students can access. Public visitors can see only published rows. Row Level Security is enabled and is the actual access-control boundary; hiding the admin form is not relied on for security.
+Open `resources.html` on the deployed website, sign in with an approved admin account, and choose a resource type, title, optional description, and a PDF/PPTX/DOCX file of no more than 50 MB. The bucket is public so students can download published resources without signing in; its upload and delete policies still require an approved admin. Do not store sensitive or private documents in this public bucket.
 
 The Supabase URL and publishable key in the page are browser-safe configuration values. Do not put a Supabase `service_role` or secret key in this static site. If you use a different Supabase project, update both values in `resources.html`.

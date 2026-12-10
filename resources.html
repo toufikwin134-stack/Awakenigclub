@@ -11,7 +11,7 @@
     header{background:#1d1b2a;color:#fff;padding:22px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}header a{text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:.85rem}
     main{padding:48px 0 80px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:0 0 12px}h2{font-size:1.35rem;margin:0 0 12px}.intro{color:#5b5870;margin:0 0 30px;max-width:65ch}
     .panel,.resource{background:#fff;border:1px solid #e6e0d8;border-radius:18px;padding:22px;margin:18px 0}.admin{border-top:5px solid #8dc4ff}.admin[hidden]{display:none}.admin h2{margin-bottom:4px}.hint,.muted{color:#5b5870;font-size:.92rem}.hint{margin:0 0 18px}
-    label{display:block;font-weight:650;font-size:.92rem;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:inherit;background:#fbf8f4;border:1px solid #d6d0c8;border-radius:10px;padding:11px 12px;margin:0 0 14px}textarea{min-height:90px;resize:vertical}
+    label{display:block;font-weight:650;font-size:.92rem;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:inherit;background:#fbf8f4;border:1px solid #d6d0c8;border-radius:10px;padding:11px 12px;margin:0 0 14px}input[type=file]{padding:9px}textarea{min-height:90px;resize:vertical}
     button,.button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:11px 18px;background:#1d1b2a;color:white;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:#1d1b2a;border:1px solid #1d1b2a}
     .formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{min-height:1.5em;margin:12px 0 0;color:#5b5870}.status.error{color:#a22525}.status.success{color:#21683a}
     .resources-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:42px}.resources-head h2{font-size:1.65rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.resource{margin:0;padding:20px;display:flex;flex-direction:column;min-height:190px}.badge{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 10px;background:#e8f2ff;color:#233b5d;text-transform:capitalize;font-size:.78rem;font-weight:700}.resource h3{margin:12px 0 6px;font-size:1.15rem;line-height:1.25}.resource p{color:#5b5870;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.resource .button{margin-top:auto;align-self:flex-start}.empty{padding:24px;border:1px dashed #c9c2b9;border-radius:14px;color:#5b5870}.hidden{display:none!important}
@@ -22,11 +22,11 @@
   <header><div class="wrap"><a href="index.html">AWAKENING CLUB</a><a href="index.html" style="font-weight:500;letter-spacing:0">Back to home</a></div></header>
   <main class="wrap">
     <h1>Lessons & resources</h1>
-    <p class="intro">Find lessons, presentations and exam materials shared by Awakening Club. Resources open in a new tab.</p>
+    <p class="intro">Find lessons, presentations and exam materials shared by Awakening Club. Download the files directly from this page.</p>
 
     <section class="panel admin" id="adminPanel" aria-labelledby="adminTitle">
       <h2 id="adminTitle">Admin publishing</h2>
-      <p class="hint">Sign in with an admin account to publish or remove resources. Admin accounts must be created and approved in Supabase first.</p>
+      <p class="hint">Sign in with an admin account to upload or remove resources. Accepted files: PDF, PPTX, and DOCX up to 50 MB. Admin accounts must be created and approved in Supabase first.</p>
       <form id="loginForm">
         <div class="formrow">
           <div><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
@@ -41,8 +41,8 @@
             <div><label for="kind">Resource type</label><select id="kind"><option value="lesson">Lesson</option><option value="presentation">Presentation</option><option value="exam">Exam</option></select></div>
           </div>
           <label for="description">Description (optional)</label><textarea id="description" maxlength="2000" placeholder="What should students know about this resource?"></textarea>
-          <label for="resourceUrl">Resource link</label><input id="resourceUrl" type="url" required placeholder="https://…" inputmode="url">
-          <div class="actions"><button id="publishButton" type="submit">Publish resource</button><button id="logoutButton" class="secondary" type="button">Sign out</button></div>
+          <label for="resourceFile">Select file (PDF, PPTX, or DOCX; max 50 MB)</label><input id="resourceFile" type="file" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+          <div class="actions"><button id="publishButton" type="submit">Upload and publish</button><button id="logoutButton" class="secondary" type="button">Sign out</button></div>
         </form>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -60,9 +60,15 @@
       'https://doyznzjijczovnzacyzo.supabase.co',
       'sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU'
     );
-    const adminPanel = document.querySelector('#adminPanel');
-    const adminTools = document.querySelector('#adminTools');
+    const BUCKET = 'club-resources';
+    const MAX_FILE_SIZE = 50 * 1024 * 1024;
+    const FILE_TYPES = {
+      pdf: 'application/pdf',
+      pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    };
     const loginForm = document.querySelector('#loginForm');
+    const adminTools = document.querySelector('#adminTools');
     const resourceForm = document.querySelector('#resourceForm');
     const status = document.querySelector('#status');
     const resources = document.querySelector('#resources');
@@ -71,15 +77,6 @@
     function setStatus(message = '', kind = '') {
       status.textContent = message;
       status.className = `status ${kind}`;
-    }
-
-    function safeHttpUrl(value) {
-      try {
-        const url = new URL(value);
-        return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-      } catch {
-        return null;
-      }
     }
 
     function makeResourceCard(item, isAdmin) {
@@ -96,15 +93,21 @@
         description.textContent = item.description;
         card.append(description);
       }
-      const link = safeHttpUrl(item.resource_url);
-      if (link) {
-        const open = document.createElement('a');
-        open.className = 'button';
-        open.href = link;
-        open.target = '_blank';
-        open.rel = 'noopener noreferrer';
-        open.textContent = 'Open resource';
-        card.append(open);
+      let fileUrl = null;
+      if (item.storage_path) {
+        fileUrl = supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;
+      } else if (item.resource_url && /^https?:\/\//i.test(item.resource_url)) {
+        // Keep links created before file uploads were added accessible.
+        fileUrl = item.resource_url;
+      }
+      if (fileUrl) {
+        const download = document.createElement('a');
+        download.className = 'button';
+        download.href = fileUrl;
+        download.target = '_blank';
+        download.rel = 'noopener noreferrer';
+        download.textContent = item.file_name ? `Download ${item.file_name}` : 'Open resource';
+        card.append(download);
       }
       if (isAdmin) {
         const remove = document.createElement('button');
@@ -112,7 +115,7 @@
         remove.className = 'secondary';
         remove.textContent = 'Delete';
         remove.style.marginTop = '10px';
-        remove.addEventListener('click', () => deleteResource(item.id));
+        remove.addEventListener('click', () => deleteResource(item));
         card.append(remove);
       }
       return card;
@@ -137,7 +140,7 @@
       const isAdmin = await isCurrentUserAdmin();
       const { data, error } = await supabase
         .from('resources')
-        .select('id, kind, title, description, resource_url, created_at')
+        .select('id, kind, title, description, resource_url, storage_path, file_name, created_at')
         .order('created_at', { ascending: false });
       if (error) {
         resources.replaceChildren();
@@ -174,14 +177,22 @@
       return admin;
     }
 
-    async function deleteResource(id) {
-      if (!window.confirm('Delete this resource? This cannot be undone.')) return;
-      const { error } = await supabase.from('resources').delete().eq('id', id);
-      if (error) setStatus(`Could not delete resource: ${error.message}`, 'error');
-      else {
-        setStatus('Resource deleted.', 'success');
-        await loadResources();
+    async function deleteResource(item) {
+      if (!window.confirm('Delete this resource and its uploaded file? This cannot be undone.')) return;
+      if (item.storage_path) {
+        const { error: storageError } = await supabase.storage.from(BUCKET).remove([item.storage_path]);
+        if (storageError) {
+          setStatus(`Could not delete the uploaded file: ${storageError.message}`, 'error');
+          return;
+        }
       }
+      const { error } = await supabase.from('resources').delete().eq('id', item.id);
+      if (error) {
+        setStatus(`File removed, but the resource record could not be deleted: ${error.message}`, 'error');
+      } else {
+        setStatus('Resource and uploaded file deleted.', 'success');
+      }
+      await loadResources();
     }
 
     loginForm.addEventListener('submit', async (event) => {
@@ -197,35 +208,67 @@
       }
       const admin = await refreshAdminState();
       if (admin) {
-        setStatus('Signed in. You can now publish resources.', 'success');
+        setStatus('Signed in. You can now upload resources.', 'success');
         await loadResources();
       }
     });
 
     resourceForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const title = document.querySelector('#title').value.trim();
-      const resourceUrl = safeHttpUrl(document.querySelector('#resourceUrl').value.trim());
-      if (!resourceUrl) {
-        setStatus('Enter a valid http or https link.', 'error');
+      const file = document.querySelector('#resourceFile').files[0];
+      if (!file) {
+        setStatus('Choose a PDF, PPTX, or DOCX file to upload.', 'error');
         return;
       }
+      const extension = file.name.split('.').pop().toLowerCase();
+      if (!Object.hasOwn(FILE_TYPES, extension)) {
+        setStatus('Only PDF, PPTX, and DOCX files are accepted.', 'error');
+        return;
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        setStatus('The selected file is larger than the 50 MB limit.', 'error');
+        return;
+      }
+      if (file.size === 0) {
+        setStatus('The selected file is empty.', 'error');
+        return;
+      }
+
       publishButton.disabled = true;
-      setStatus('Publishing…');
-      const { error } = await supabase.from('resources').insert({
-        title,
+      setStatus('Uploading file…');
+      const id = crypto.randomUUID();
+      const storagePath = `${id}/${id}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(storagePath, file, {
+        contentType: FILE_TYPES[extension],
+        cacheControl: '3600',
+        upsert: false
+      });
+      if (uploadError) {
+        publishButton.disabled = false;
+        setStatus(`Upload failed: ${uploadError.message}`, 'error');
+        return;
+      }
+
+      const { error: insertError } = await supabase.from('resources').insert({
+        id,
         kind: document.querySelector('#kind').value,
+        title: document.querySelector('#title').value.trim(),
         description: document.querySelector('#description').value.trim() || null,
-        resource_url: resourceUrl,
+        resource_url: null,
+        storage_path: storagePath,
+        file_name: file.name,
         is_published: true
       });
-      publishButton.disabled = false;
-      if (error) {
-        setStatus(`Could not publish resource: ${error.message}`, 'error');
+      if (insertError) {
+        const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([storagePath]);
+        publishButton.disabled = false;
+        setStatus(`Could not publish resource: ${insertError.message}${cleanupError ? ' The uploaded file may need manual cleanup.' : ''}`, 'error');
         return;
       }
+
+      publishButton.disabled = false;
       resourceForm.reset();
-      setStatus('Resource published.', 'success');
+      setStatus('File uploaded and resource published.', 'success');
       await loadResources();
     });
 
