@@ -3,215 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D1B2A">
 <title>Awakening Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBF8F4;--surface:#FFFFFF;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#FFFFFF;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131C;--surface:#1E1D29;--ink:#F3F0EA;--muted:#A9A5BD;--line:#2F2D3E;--accent:#F3F0EA;--on-accent:#14131C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14131C;--surface:#1E1D29;--ink:#F3F0EA;--muted:#A9A5BD;--line:#2F2D3E;--accent:#F3F0EA;--on-accent:#14131C;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6}
-a{color:inherit}
-:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #1D1B2A}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-/* HERO */
-.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff;background:#6EB5FF;transition:background-color 650ms cubic-bezier(.4,0,.2,1)}
-.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.4;background-size:200px 200px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg opacity='.13'%3E%3Ccircle cx='18' cy='20' r='1' fill='%23000'/%3E%3Ccircle cx='80' cy='55' r='.8' fill='%23000'/%3E%3Ccircle cx='140' cy='32' r='.7' fill='%23000'/%3E%3Ccircle cx='50' cy='120' r='.7' fill='%23000'/%3E%3Ccircle cx='175' cy='150' r='.8' fill='%23000'/%3E%3C/g%3E%3C/svg%3E")}
-.ghost{position:absolute;left:0;right:0;top:18%;z-index:2;display:flex;justify-content:center;pointer-events:none;user-select:none;font-family:'Anton',sans-serif;font-size:clamp(90px,26vw,360px);line-height:.7;letter-spacing:-.02em;color:rgba(255,255,255,.18)}
-.nav{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px 20px}
-.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none}
-.nav ul{display:none;list-style:none;margin:0;padding:0;gap:28px;font-size:14px;font-weight:500}
-.nav a{text-decoration:none}
-.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
-.nav .join{border:2px solid #fff;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;transition:background-color .15s}
-.nav .join:hover{background:rgba(255,255,255,.18)}
-@media(min-width:760px){.nav{padding:26px 32px}.nav ul{display:flex}}
-.stage{position:absolute;inset:0;z-index:3}
-.fig{position:absolute;aspect-ratio:.6/1;transform:translateX(-50%);transition:transform 650ms cubic-bezier(.4,0,.2,1),filter 650ms cubic-bezier(.4,0,.2,1),opacity 650ms cubic-bezier(.4,0,.2,1),left 650ms cubic-bezier(.4,0,.2,1)}
-.fig .art{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.fig svg{width:100%;height:100%;overflow:visible}
-.fig[data-role=center]{left:50%;height:60%;bottom:22%;transform:translateX(-50%) scale(1.25);z-index:20}
-.fig[data-role=left]{left:20%;height:16%;bottom:32%;filter:blur(2px);opacity:.85;z-index:10}
-.fig[data-role=right]{left:80%;height:16%;bottom:32%;filter:blur(2px);opacity:.85;z-index:10}
-.fig[data-role=back]{left:50%;height:13%;bottom:32%;filter:blur(4px);z-index:5}
-@media(min-width:640px){.fig[data-role=center]{height:84%;bottom:4%;transform:translateX(-50%) scale(1.5)}.fig[data-role=left]{left:28%;height:28%;bottom:14%}.fig[data-role=right]{left:72%;height:28%;bottom:14%}.fig[data-role=back]{height:20%;bottom:18%}}
-.copy{position:absolute;left:20px;bottom:24px;z-index:60;max-width:330px}
-.copy h2{margin:0 0 10px;font-size:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
-.copy p{display:none;margin:0 0 20px;font-size:14px;line-height:1.6;opacity:.92}
-.ctrls{display:flex;gap:12px}
-.ctrls button{width:48px;height:48px;border-radius:50%;background:transparent;border:2px solid #fff;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform 150ms,background 150ms}
-.ctrls button:hover{transform:scale(1.08);background:rgba(255,255,255,.14)}
-.ctrls svg{width:24px;height:24px}
-.discover{position:absolute;right:20px;bottom:24px;z-index:60;display:flex;align-items:center;gap:6px;font-family:'Anton',sans-serif;font-size:clamp(20px,4vw,52px);line-height:1;letter-spacing:-.01em;text-decoration:none;opacity:.9}
-.discover:hover{opacity:1}
-.discover svg{width:22px;height:22px}
-@media(min-width:640px){.copy{left:96px;bottom:80px}.copy h2{font-size:22px}.copy p{display:block}.ctrls button{width:64px;height:64px}.discover{right:40px;bottom:80px}.discover svg{width:32px;height:32px}}
-@media(max-width:639px){.copy{left:16px}.nav{padding-left:16px}}
-
-/* SECTIONS */
-section{padding:88px 0}
-h2.title{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.01em;margin:0 0 20px;text-transform:uppercase}
-.lead{font-size:18px;color:var(--muted);max-width:60ch;margin:0}
-.about{display:grid;gap:40px}
-@media(min-width:860px){.about{grid-template-columns:1.1fr 1fr;align-items:start}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
-.stats div{padding:18px 12px 0 0}
-.stats b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:44px;line-height:1}
-.stats span{font-size:14px;color:var(--muted)}
-.pillars{display:grid;gap:18px;margin-top:40px}
-@media(min-width:760px){.pillars{grid-template-columns:repeat(3,1fr)}}
-.pillar{border-radius:22px;padding:28px;color:#1D1B2A}
-.pillar:nth-child(1){background:#8DC4FF}.pillar:nth-child(2){background:#F79B7F}.pillar:nth-child(3){background:#85CC92}
-.pillar h3{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;margin:0 0 8px;text-transform:uppercase}
-.pillar p{margin:0 0 14px}
-.pillar ul{margin:0;padding-left:18px;font-size:15px}
-.events{border-top:1px solid var(--line)}
-.ev{display:grid;grid-template-columns:96px 1fr;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.ev time{font-family:'Anton',sans-serif;font-size:26px;line-height:1.1}
-.ev h3{margin:0;font-size:18px}
-.ev p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.tag{grid-column:2;font-size:13px;font-weight:600}
-@media(min-width:760px){.ev{grid-template-columns:140px 1fr auto}.tag{grid-column:auto}}
-.joinsec{background:var(--surface);border-top:1px solid var(--line)}
-.joingrid{display:grid;gap:40px}
-@media(min-width:860px){.joingrid{grid-template-columns:1fr 1fr}}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-input:focus,select:focus,textarea:focus{border-color:var(--ink)}
-.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:14px 28px;cursor:pointer}
-.btn:hover{opacity:.9}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.social a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;transition:background .15s,color .15s}
-.social a:hover{background:var(--accent);color:var(--on-accent)}
-.social svg{width:18px;height:18px}
-.follow{font-weight:600;margin:32px 0 0}
-@media(prefers-reduced-motion:reduce){*{transition-duration:1ms!important;scroll-behavior:auto!important}}
+:root{--bg:#FBF8F4;--surface:#fff;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#fff;box-sizing:border-box;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6}a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}:focus-visible{outline:3px solid #6EB5FF;outline-offset:3px}
+.hero{position:relative;min-height:590px;height:88vh;max-height:900px;overflow:hidden;background:#6EB5FF;color:#fff}.hero:before{content:'AWAKEN';position:absolute;top:17%;left:50%;transform:translateX(-50%);font-family:'Anton',sans-serif;font-size:clamp(90px,24vw,320px);line-height:.9;color:rgba(255,255,255,.17);white-space:nowrap;pointer-events:none}.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 32px}.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.navlinks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:0}.navlinks a,.joinlink{font-size:14px;font-weight:600;text-decoration:none}.navlinks a:hover,.joinlink:hover{text-decoration:underline;text-underline-offset:4px}.joinlink{border:2px solid #fff;border-radius:999px;padding:7px 15px;white-space:nowrap}.hero-copy{position:absolute;z-index:1;left:max(24px,calc((100vw - 888px)/2));bottom:12%;max-width:650px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,10vw,112px);line-height:.95;max-width:700px;margin:12px 0}.hero-copy p{font-size:clamp(16px,2vw,19px);max-width:55ch;margin:0 0 24px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s}.button:hover{opacity:.88;transform:translateY(-1px)}.button.light{background:#fff;color:#1D1B2A}
+section{padding:82px 0}h2.title{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.01em;margin:0 0 18px;text-transform:uppercase}.lead{font-size:18px;color:var(--muted);max-width:65ch;margin:0}.about{display:grid;gap:38px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:2px solid var(--ink)}.stats div{padding:18px 10px 0 0}.stats b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1}.stats span{font-size:13px;color:var(--muted)}
+.pillars{display:grid;gap:18px;margin-top:30px}.pillar{border-radius:22px;padding:26px;color:#1D1B2A}.pillar:nth-child(1){background:#8DC4FF}.pillar:nth-child(2){background:#F79B7F}.pillar:nth-child(3){background:#85CC92}.pillar h3{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;margin:0 0 8px;text-transform:uppercase}.pillar p{margin:0 0 12px}.pillar ul{margin:0;padding-left:18px;font-size:15px}
+.events{border-top:1px solid var(--line);margin-top:26px}.ev{display:grid;grid-template-columns:95px 1fr;gap:6px 18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}.ev time{font-family:'Anton',sans-serif;font-size:24px}.ev h3{margin:0;font-size:17px}.ev p{margin:2px 0 0;color:var(--muted);font-size:14px}.tag{grid-column:2;font-size:13px;font-weight:600}
+.resources-promo{background:#8DC4FF;border-radius:24px;padding:clamp(26px,6vw,54px);display:flex;align-items:center;justify-content:space-between;gap:28px}.resources-promo h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,58px);line-height:1.02;margin:0 0 12px}.resources-promo p{font-size:17px;max-width:58ch;margin:0}.resources-promo .button{flex-shrink:0}
+.joinsec{background:var(--surface);border-top:1px solid var(--line)}.joingrid{display:grid;gap:36px}label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.social a{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:14px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px}.social a:hover{background:var(--accent);color:var(--on-accent)}.follow{font-weight:600;margin:26px 0 0}footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(min-width:760px){.about{grid-template-columns:1.1fr 1fr;align-items:start}.pillars{grid-template-columns:repeat(3,1fr)}.ev{grid-template-columns:140px 1fr auto}.tag{grid-column:auto}.joingrid{grid-template-columns:1fr 1fr}}@media(max-width:759px){.nav{align-items:flex-start;flex-direction:column;padding:18px 16px;gap:12px}.navlinks{justify-content:flex-start;gap:8px 18px}.joinlink{padding:5px 12px}.hero{height:82vh;min-height:570px}.hero-copy{left:20px;right:20px;bottom:9%}.resources-promo{align-items:flex-start;flex-direction:column}.ev{grid-template-columns:82px 1fr;gap:4px 12px}.ev time{font-size:21px}}@media(max-width:390px){.navlinks{gap:6px 12px}.navlinks a,.joinlink{font-size:13px}.brand{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:1ms!important}}
 </style>
 </head>
 <body>
-
-<header class="hero" id="top" style="background-color:#6EB5FF">
-  <div class="grain"></div>
-  <div class="ghost" aria-hidden="true">AWAKEN</div>
+<header class="hero" id="top">
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top">AWAKENING CLUB</a>
-    <ul><li><a href="#about">About</a></li><li><a href="#pillars">What we do</a></li><li><a href="#events">Events</a></li></ul>
-    <a class="join" href="#join">Join the club</a>
+    <ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#pillars">What we do</a></li><li><a href="#events">Events</a></li><li><a href="resources.html">Resources</a></li><li><a class="joinlink" href="#join">Join the club</a></li></ul>
   </nav>
-
-  <div class="stage" id="stage" aria-live="polite"></div>
-
-  <div class="copy">
-    <h2 id="slideTitle">Learn together</h2>
-    <p id="slideText">Weekly workshops, study circles and peer tutoring led by students who have been where you are.</p>
-    <div class="ctrls">
-      <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-      <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <a class="discover" href="#about">Discover us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  <div class="hero-copy"><span class="eyebrow">A student-run community</span><h1>Learn. Enjoy. Speak up.</h1><p>Weekly workshops, study circles, events and a welcoming community for students from every faculty.</p><a class="button light" href="#about">Discover us</a></div>
 </header>
-
 <main>
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2 class="title">A club for students who want more from campus</h2>
-      <p class="lead">Awakening Club is a student-run community where you can pick up new skills, have a good time and practise talking to people. You don’t need experience. You only need to show up.</p>
-    </div>
-    <div>
-      <p class="lead" style="margin-bottom:28px">We run sessions every week, mix first-years with final-years, and keep every event open to all faculties.</p>
-      <div class="stats">
-        <div><b>3</b><span>programmes</span></div>
-        <div><b>Weekly</b><span>meetings</span></div>
-        <div><b>All</b><span>faculties welcome</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="pillars" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="title">Learn. Enjoy. Speak up.</h2>
-    <div class="pillars">
-      <article class="pillar"><h3>Learn</h3><p>Build skills that your lectures don’t cover.</p><ul><li>Study circles and peer tutoring</li><li>Workshops on CVs, research and public speaking</li></ul></article>
-      <article class="pillar"><h3>Entertain</h3><p>Take a break with people who like the same things you do.</p><ul><li>Game nights and tournaments</li><li>Talent shows and open mic</li><li>Seasonal socials</li></ul></article>
-      <article class="pillar"><h3>Communicate</h3><p>Get comfortable saying what you think.</p><ul><li>Debate and discussion sessions</li><li>Language exchange tables</li><li>Presentation practice</li></ul></article>
-    </div>
-  </div>
-</section>
-
-<section id="events" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="title">This month</h2>
-    <p class="lead" style="margin-bottom:28px">Sample schedule. Dates and rooms are confirmed in our member group.</p>
-    <div class="events">
-      <div class="ev"><time>Week 1</time><div><h3>Study circle: exam preparation</h3><p>Small groups, one mentor per table.</p></div><span class="tag">Learn</span></div>
-      <div class="ev"><time>Week 2</time><div><h3>Open mic and talent night</h3><p>Perform, watch or help backstage.</p></div><span class="tag">Entertain</span></div>
-      <div class="ev"><time>Week 3</time><div><h3>Debate: technology on campus</h3><p>Pick a side on the day. No prep needed.</p></div><span class="tag">Communicate</span></div>
-      <div class="ev"><time>Week 4</time><div><h3>Members’ social and game night</h3><p>Bring a friend who hasn’t joined yet.</p></div><span class="tag">Entertain</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="joinsec" id="join">
-  <div class="wrap joingrid">
-    <div>
-      <h2 class="title">Join Awakening Club</h2>
-      <p class="lead">Tell us who you are and what you’d like to try. We’ll reply with the next meeting time.</p>
-      <p class="follow">Follow what we’re up to</p>
-      <div class="social">
-        <a href="https://www.instagram.com/awakeningclubreli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-        <a href="https://facebook.com/share/1AP4HkN97i" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><span>Facebook</span></a>
-        <a href="https://www.tiktok.com/@awakeningclub02" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c1 3 3 4 5 4v4c-2 0-4-.7-5-1.7V15a7 7 0 1 1-7-7c.7 0 1.3.1 2 .3v4.2A3 3 0 1 0 13 15V3h3z"/></svg><span>TikTok</span></a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M9 9h4v2c1-2 6-3 6 3v7h-4v-7c0-2-3-2-3 0v7H9z"/></svg><span>LinkedIn</span></a>
-        <a href="mailto:awakeningclub02@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></a>
-      </div>
-    </div>
-    <div>
-      <form id="joinForm">
-        <label for="n">Full name</label><input id="n" required autocomplete="name">
-        <label for="e">Student email</label><input id="e" type="email" required autocomplete="email">
-        <label for="i">What interests you most?</label>
-        <select id="i"><option>German</option><option>Speaking</option><option>Research and debate</option><option>Movies</option><option>Asian cultures</option></select>
-        <button class="btn" type="submit">Send my request</button>
-        <p class="note" id="msg" role="status">This opens your email app with your details filled in.</p>
-      </form>
-    </div>
-  </div>
-</section>
+<section id="about"><div class="wrap about"><div><h2 class="title">A club for students who want more from campus</h2><p class="lead">Awakening Club is a student-run community where you can pick up new skills, have a good time and practise talking to people. You don’t need experience. You only need to show up.</p></div><div><p class="lead">We run sessions every week, mix first-years with final-years, and keep every event open to all faculties.</p><div class="stats"><div><b>3</b><span>programmes</span></div><div><b>Weekly</b><span>meetings</span></div><div><b>All</b><span>faculties welcome</span></div></div></div></div></section>
+<section id="pillars" style="padding-top:0"><div class="wrap"><h2 class="title">Learn. Enjoy. Speak up.</h2><div class="pillars"><article class="pillar"><h3>Learn</h3><p>Build skills that your lectures don’t cover.</p><ul><li>Study circles and peer tutoring</li><li>Workshops on CVs, research and public speaking</li></ul></article><article class="pillar"><h3>Entertain</h3><p>Take a break with people who like the same things you do.</p><ul><li>Game nights and tournaments</li><li>Talent shows and open mic</li><li>Seasonal socials</li></ul></article><article class="pillar"><h3>Communicate</h3><p>Get comfortable saying what you think.</p><ul><li>Debate and discussion sessions</li><li>Language exchange tables</li><li>Presentation practice</li></ul></article></div></div></section>
+<section id="events" style="padding-top:0"><div class="wrap"><h2 class="title">This month</h2><p class="lead">Sample schedule. Dates and rooms are confirmed in our member group.</p><div class="events"><div class="ev"><time>Week 1</time><div><h3>Study circle: exam preparation</h3><p>Small groups, one mentor per table.</p></div><span class="tag">Learn</span></div><div class="ev"><time>Week 2</time><div><h3>Open mic and talent night</h3><p>Perform, watch or help backstage.</p></div><span class="tag">Entertain</span></div><div class="ev"><time>Week 3</time><div><h3>Debate: technology on campus</h3><p>Pick a side on the day. No prep needed.</p></div><span class="tag">Communicate</span></div><div class="ev"><time>Week 4</time><div><h3>Members’ social and game night</h3><p>Bring a friend who hasn’t joined yet.</p></div><span class="tag">Entertain</span></div></div></div></section>
+<section id="resources" style="padding-top:0"><div class="wrap"><div class="resources-promo"><div><h2>Lessons, Exams &amp; Presentations</h2><p>Browse study lessons, past exams, and presentations shared by the club. Members can access and download resources anytime.</p></div><a class="button" href="resources.html">Explore resources</a></div></div></section>
+<section class="joinsec" id="join"><div class="wrap joingrid"><div><h2 class="title">Join Awakening Club</h2><p class="lead">Tell us who you are and what you’d like to try. We’ll reply with the next meeting time.</p><p class="follow">Follow what we’re up to</p><div class="social"><a href="https://www.instagram.com/awakeningclubreli" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/share/1AP4HkN97i" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@awakeningclub02" target="_blank" rel="noopener">TikTok</a><a href="mailto:awakeningclub02@gmail.com">Email</a></div></div><div><form id="joinForm"><label for="n">Full name</label><input id="n" required autocomplete="name"><label for="e">Student email</label><input id="e" type="email" required autocomplete="email"><label for="i">What interests you most?</label><select id="i"><option>German</option><option>Speaking</option><option>Research and debate</option><option>Movies</option><option>Asian cultures</option></select><button class="button" type="submit">Send my request</button><p class="note" id="msg" role="status">This opens your email app with your details filled in.</p></form></div></div></section>
 </main>
-
 <footer><div class="wrap"><span>© 2026 Awakening Club</span><span>Run by students, open to every student.</span></div></footer>
-
 <script>
-(function(){
-var DATA=[
- {bg:'#6EB5FF',panel:'#8DC4FF',t:'Learn together',p:'Weekly workshops, study circles and peer tutoring led by students who have been where you are.',svg:'<path d="M50 150V80c20-14 40-14 50 0 10-10 30-10 50 0v70z" fill="#F0CDB2"/><circle cx="100" cy="70" r="28" fill="#F0CDB2"/><path d="M72 68c0-30 56-30 56 0" fill="#1D1B2A"/>',panelAlt:false},
- {bg:'#F4845F',panel:'#F79B7F',t:'Enjoy campus life',p:'Game nights, open mic and festivals. Come for the fun and stay for the people.',svg:'<path d="M100 20l16 40 44 4-33 29 10 43-37-23-37 23 10-43-33-29 44-4z" fill="#F0CDB2"/>',panelAlt:false},
- {bg:'#6BBF7A',panel:'#85CC92',t:'Speak with confidence',p:'Debates, language tables and presentation practice in a room that wants you to do well.',svg:'<rect x="30" y="40" width="140" height="100" rx="12" fill="#F0CDB2"/><circle cx="100" cy="90" r="25" fill="#1D1B2A"/>',panelAlt:false},
- {bg:'#E882B4',panel:'#ED9DC4',t:'Grow with a community',p:'Meet people from every faculty and year. Friendships made here carry past graduation.',svg:'<path d="M100 170V90" stroke="#1D1B2A" stroke-width="8"/><circle cx="100" cy="75" r="35" fill="#F0CDB2"/>',panelAlt:false}
-];
-var N=DATA.length,active=0,busy=false;
-var stage=document.getElementById('stage'),hero=document.querySelector('.hero');
-var els=DATA.map(function(d){var f=document.createElement('div');f.className='fig';f.innerHTML='<div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+d.svg+'</svg></div>';stage.appendChild(f);return f;});
-function render(){var roles={};roles[active]='center';roles[(active+N-1)%N]='left';roles[(active+1)%N]='right';roles[(active+2)%N]='back';els.forEach(function(el,i){el.setAttribute('data-role',roles[i]);});hero.style.backgroundColor=DATA[active].bg;document.getElementById('slideTitle').textContent=DATA[active].t;document.getElementById('slideText').textContent=DATA[active].p;}
-function go(dir){if(busy)return;busy=true;active=dir==='next'?(active+1)%N:(active+N-1)%N;render();setTimeout(function(){busy=false},650);}
-document.getElementById('next').onclick=function(){go('next')};
-document.getElementById('prev').onclick=function(){go('prev')};
-document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go('next');if(e.key==='ArrowLeft')go('prev');});render();
-
-document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('n').value,em=document.getElementById('e').value,i=document.getElementById('i').value;var subject=encodeURIComponent('Join Awakening Club');var body=encodeURIComponent('Full name: '+n+'\nStudent email: '+em+'\nInterested in: '+i);window.location.href='mailto:awakeningclub02@gmail.com?subject='+subject+'&body='+body;document.getElementById('msg').textContent='Opening your email app…';});
-})();
+document.querySelector('#joinForm').addEventListener('submit',function(e){e.preventDefault();var name=document.querySelector('#n').value,email=document.querySelector('#e').value,interest=document.querySelector('#i').value;var subject=encodeURIComponent('Join Awakening Club');var body=encodeURIComponent('Full name: '+name+'\nStudent email: '+email+'\nInterested in: '+interest);window.location.href='mailto:awakeningclub02@gmail.com?subject='+subject+'&body='+body;document.querySelector('#msg').textContent='Opening your email app…';});
 </script>
 </body>
 </html>

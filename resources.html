@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <header class="nav" aria-label="Main navigation"><a class="brand" href="index.html">AWAKENING CLUB</a><a href="index.html">Back to home</a></header>
+  <header class="nav" aria-label="Main navigation"><a class="brand" href="index.html">AWAKENING CLUB</a><a href="index.html" aria-label="Home">Home</a></header>
   <main class="wrap">
     <h1>Lessons & resources</h1>
     <p class="intro">Explore lessons, past exams, and presentations from Awakening Club. Download files directly—no account needed.</p>
@@ -59,221 +59,23 @@
 
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-    // Browser-safe publishable key only. Authorization is enforced by database and Storage RLS.
-    const supabase = createClient(
-      'https://doyznzjijczovnzacyzo.supabase.co',
-      'sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU'
-    );
-    const BUCKET = 'club-resources';
-    const MAX_FILE_SIZE = 50 * 1024 * 1024;
-    const FILE_TYPES = {
-      pdf: 'application/pdf',
-      pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-      docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    };
-    const loginForm = document.querySelector('#loginForm');
-    const adminTools = document.querySelector('#adminTools');
-    const resourceForm = document.querySelector('#resourceForm');
-    const status = document.querySelector('#status');
-    const publishButton = document.querySelector('#publishButton');
-    const lists = {
-      lesson: document.querySelector('#lessonList'),
-      exam: document.querySelector('#examList'),
-      presentation: document.querySelector('#presentationList')
-    };
-
-    function setStatus(message = '', kind = '') {
-      status.textContent = message;
-      status.className = `status ${kind}`;
-    }
-
-    function makeResourceCard(item, isAdmin) {
-      const card = document.createElement('article');
-      card.className = 'resource';
-      const badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.textContent = item.kind;
-      const title = document.createElement('h3');
-      title.textContent = item.title;
-      card.append(badge, title);
-      if (item.description) {
-        const description = document.createElement('p');
-        description.textContent = item.description;
-        card.append(description);
-      }
-      let fileUrl = null;
-      if (item.storage_path) {
-        fileUrl = supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;
-      } else if (item.resource_url && /^https?:\/\//i.test(item.resource_url)) {
-        // Previously published external links stay available after the file-upload migration.
-        fileUrl = item.resource_url;
-      }
-      if (fileUrl) {
-        const download = document.createElement('a');
-        download.className = 'button';
-        download.href = fileUrl;
-        download.target = '_blank';
-        download.rel = 'noopener noreferrer';
-        download.textContent = item.file_name ? `Download ${item.file_name}` : 'Open resource';
-        card.append(download);
-      }
-      if (isAdmin) {
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'secondary delete-button';
-        remove.textContent = 'Delete';
-        remove.addEventListener('click', () => deleteResource(item));
-        card.append(remove);
-      }
-      return card;
-    }
-
-    async function isCurrentUserAdmin() {
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
-      if (userError || !user) return false;
-      const { data, error } = await supabase.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
-      if (error) {
-        setStatus('Could not verify admin access. Check the Supabase setup and policies.', 'error');
-        return false;
-      }
-      return Boolean(data);
-    }
-
-    function renderEmpty(list, message) {
-      const empty = document.createElement('p');
-      empty.className = 'empty';
-      empty.textContent = message;
-      list.replaceChildren(empty);
-    }
-
-    async function loadResources() {
-      const isAdmin = await isCurrentUserAdmin();
-      const { data, error } = await supabase.from('resources')
-        .select('id, kind, title, description, resource_url, storage_path, file_name, created_at')
-        .order('created_at', { ascending: false });
-      if (error) {
-        Object.values(lists).forEach(list => renderEmpty(list, 'Could not load resources. Run supabase/setup.sql and check Supabase project settings.'));
-        return;
-      }
-      for (const [kind, list] of Object.entries(lists)) {
-        const items = data.filter(item => item.kind === kind);
-        if (!items.length) {
-          renderEmpty(list, `No ${kind === 'exam' ? 'exams' : `${kind}s`} have been published yet.`);
-          continue;
-        }
-        list.replaceChildren(...items.map(item => makeResourceCard(item, isAdmin)));
-      }
-    }
-
-    async function refreshAdminState() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        adminTools.classList.add('hidden');
-        loginForm.classList.remove('hidden');
-        return false;
-      }
-      const admin = await isCurrentUserAdmin();
-      loginForm.classList.toggle('hidden', admin);
-      adminTools.classList.toggle('hidden', !admin);
-      if (!admin) setStatus('This account is signed in but is not approved as a site admin.', 'error');
-      return admin;
-    }
-
-    async function deleteResource(item) {
-      if (!window.confirm('Delete this resource and its uploaded file? This cannot be undone.')) return;
-      if (item.storage_path) {
-        const { error: storageError } = await supabase.storage.from(BUCKET).remove([item.storage_path]);
-        if (storageError) {
-          setStatus(`Could not delete the file: ${storageError.message}`, 'error');
-          return;
-        }
-      }
-      const { error } = await supabase.from('resources').delete().eq('id', item.id);
-      setStatus(error ? `File deleted, but resource record deletion failed: ${error.message}` : 'Resource and file deleted.', error ? 'error' : 'success');
-      await loadResources();
-    }
-
-    loginForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      setStatus('Signing in…');
-      const { error } = await supabase.auth.signInWithPassword({
-        email: document.querySelector('#email').value,
-        password: document.querySelector('#password').value
-      });
-      if (error) {
-        setStatus(`Sign-in failed: ${error.message}`, 'error');
-        return;
-      }
-      if (await refreshAdminState()) {
-        setStatus('Signed in. You can now publish resources.', 'success');
-        await loadResources();
-      }
-    });
-
-    resourceForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const file = document.querySelector('#resourceFile').files[0];
-      if (!file) return setStatus('Choose a PDF, PPTX, or DOCX file.', 'error');
-      const extension = file.name.split('.').pop().toLowerCase();
-      if (!Object.hasOwn(FILE_TYPES, extension)) return setStatus('Only PDF, PPTX, and DOCX files are accepted.', 'error');
-      if (!file.size || file.size > MAX_FILE_SIZE) return setStatus('The file must be greater than 0 bytes and no larger than 50 MB.', 'error');
-      if (file.type && file.type !== FILE_TYPES[extension]) return setStatus('The selected file type does not match its extension.', 'error');
-
-      publishButton.disabled = true;
-      setStatus('Uploading file…');
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
-      if (userError || !user || !(await isCurrentUserAdmin())) {
-        publishButton.disabled = false;
-        return setStatus('Admin access is required to upload files.', 'error');
-      }
-      const id = crypto.randomUUID();
-      const storagePath = `${user.id}/${id}.${extension}`;
-      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(storagePath, file, {
-        contentType: FILE_TYPES[extension], cacheControl: '3600', upsert: false
-      });
-      if (uploadError) {
-        publishButton.disabled = false;
-        return setStatus(`Upload failed: ${uploadError.message}`, 'error');
-      }
-
-      const { error: insertError } = await supabase.from('resources').insert({
-        id,
-        kind: document.querySelector('#kind').value,
-        title: document.querySelector('#title').value.trim(),
-        description: document.querySelector('#description').value.trim() || null,
-        resource_url: null,
-        storage_path: storagePath,
-        file_name: file.name,
-        is_published: true
-      });
-      if (insertError) {
-        const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([storagePath]);
-        publishButton.disabled = false;
-        return setStatus(`Could not publish resource: ${insertError.message}${cleanupError ? ' The uploaded file may need manual cleanup.' : ''}`, 'error');
-      }
-      publishButton.disabled = false;
-      resourceForm.reset();
-      setStatus('File uploaded and published.', 'success');
-      await loadResources();
-    });
-
-    document.querySelector('#logoutButton').addEventListener('click', async () => {
-      const { error } = await supabase.auth.signOut();
-      setStatus(error ? `Sign-out failed: ${error.message}` : 'Signed out.', error ? 'error' : 'success');
-      await refreshAdminState();
-      await loadResources();
-    });
-
-    supabase.auth.onAuthStateChange(() => {
-      window.setTimeout(async () => {
-        await refreshAdminState();
-        await loadResources();
-      }, 0);
-    });
-
-    await refreshAdminState();
-    await loadResources();
+    const supabase = createClient('https://doyznzjijczovnzacyzo.supabase.co','sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU');
+    const BUCKET='club-resources',MAX_FILE_SIZE=50*1024*1024;
+    const FILE_TYPES={pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+    const loginForm=document.querySelector('#loginForm'),adminTools=document.querySelector('#adminTools'),resourceForm=document.querySelector('#resourceForm'),status=document.querySelector('#status'),publishButton=document.querySelector('#publishButton');
+    const lists={lesson:document.querySelector('#lessonList'),exam:document.querySelector('#examList'),presentation:document.querySelector('#presentationList')};
+    function setStatus(message='',kind=''){status.textContent=message;status.className=`status ${kind}`}
+    function makeResourceCard(item,isAdmin){const card=document.createElement('article');card.className='resource';const badge=document.createElement('span');badge.className='badge';badge.textContent=item.kind;const title=document.createElement('h3');title.textContent=item.title;card.append(badge,title);if(item.description){const description=document.createElement('p');description.textContent=item.description;card.append(description)}let fileUrl=null;if(item.storage_path)fileUrl=supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;else if(item.resource_url&&/^https?:\/\//i.test(item.resource_url))fileUrl=item.resource_url;if(fileUrl){const download=document.createElement('a');download.className='button';download.href=fileUrl;download.target='_blank';download.rel='noopener noreferrer';download.textContent=item.file_name?`Download ${item.file_name}`:'Open resource';card.append(download)}if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.className='secondary delete-button';remove.textContent='Delete';remove.addEventListener('click',()=>deleteResource(item));card.append(remove)}return card}
+    async function isCurrentUserAdmin(){const{data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user)return false;const{data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error){setStatus('Could not verify admin access. Check the Supabase setup and policies.','error');return false}return Boolean(data)}
+    function renderEmpty(list,message){const empty=document.createElement('p');empty.className='empty';empty.textContent=message;list.replaceChildren(empty)}
+    async function loadResources(){const isAdmin=await isCurrentUserAdmin();const{data,error}=await supabase.from('resources').select('id,kind,title,description,resource_url,storage_path,file_name,created_at').order('created_at',{ascending:false});if(error){Object.values(lists).forEach(list=>renderEmpty(list,'Could not load resources. Run supabase/setup.sql and check Supabase project settings.'));return}for(const[kind,list]of Object.entries(lists)){const items=data.filter(item=>item.kind===kind);if(!items.length){renderEmpty(list,`No ${kind==='exam'?'exams':`${kind}s`} have been published yet.`);continue}list.replaceChildren(...items.map(item=>makeResourceCard(item,isAdmin)))}}
+    async function refreshAdminState(){const{data:{session}}=await supabase.auth.getSession();if(!session){adminTools.classList.add('hidden');loginForm.classList.remove('hidden');return false}const admin=await isCurrentUserAdmin();loginForm.classList.toggle('hidden',admin);adminTools.classList.toggle('hidden',!admin);if(!admin)setStatus('This account is signed in but is not approved as a site admin.','error');return admin}
+    async function deleteResource(item){if(!window.confirm('Delete this resource and its uploaded file? This cannot be undone.'))return;if(item.storage_path){const{error:storageError}=await supabase.storage.from(BUCKET).remove([item.storage_path]);if(storageError){setStatus(`Could not delete the file: ${storageError.message}`,'error');return}}const{error}=await supabase.from('resources').delete().eq('id',item.id);setStatus(error?`File deleted, but resource record deletion failed: ${error.message}`:'Resource and file deleted.',error?'error':'success');await loadResources()}
+    loginForm.addEventListener('submit',async event=>{event.preventDefault();setStatus('Signing in…');const{error}=await supabase.auth.signInWithPassword({email:document.querySelector('#email').value,password:document.querySelector('#password').value});if(error){setStatus(`Sign-in failed: ${error.message}`,'error');return}if(await refreshAdminState()){setStatus('Signed in. You can now publish resources.','success');await loadResources()}});
+    resourceForm.addEventListener('submit',async event=>{event.preventDefault();const file=document.querySelector('#resourceFile').files[0];if(!file)return setStatus('Choose a PDF, PPTX, or DOCX file.','error');const extension=file.name.split('.').pop().toLowerCase();if(!Object.hasOwn(FILE_TYPES,extension))return setStatus('Only PDF, PPTX, and DOCX files are accepted.','error');if(!file.size||file.size>MAX_FILE_SIZE)return setStatus('The file must be greater than 0 bytes and no larger than 50 MB.','error');if(file.type&&file.type!==FILE_TYPES[extension])return setStatus('The selected file type does not match its extension.','error');publishButton.disabled=true;setStatus('Uploading file…');const{data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user||!(await isCurrentUserAdmin())){publishButton.disabled=false;return setStatus('Admin access is required to upload files.','error')}const id=crypto.randomUUID(),storagePath=`${user.id}/${id}.${extension}`;const{error:uploadError}=await supabase.storage.from(BUCKET).upload(storagePath,file,{contentType:FILE_TYPES[extension],cacheControl:'3600',upsert:false});if(uploadError){publishButton.disabled=false;return setStatus(`Upload failed: ${uploadError.message}`,'error')}const{error:insertError}=await supabase.from('resources').insert({id,kind:document.querySelector('#kind').value,title:document.querySelector('#title').value.trim(),description:document.querySelector('#description').value.trim()||null,resource_url:null,storage_path:storagePath,file_name:file.name,is_published:true});if(insertError){const{error:cleanupError}=await supabase.storage.from(BUCKET).remove([storagePath]);publishButton.disabled=false;return setStatus(`Could not publish resource: ${insertError.message}${cleanupError?' The uploaded file may need manual cleanup.':''}`,'error')}publishButton.disabled=false;resourceForm.reset();setStatus('File uploaded and published.','success');await loadResources()});
+    document.querySelector('#logoutButton').addEventListener('click',async()=>{const{error}=await supabase.auth.signOut();setStatus(error?`Sign-out failed: ${error.message}`:'Signed out.',error?'error':'success');await refreshAdminState();await loadResources()});
+    supabase.auth.onAuthStateChange(()=>{window.setTimeout(async()=>{await refreshAdminState();await loadResources()},0)});
+    await refreshAdminState();await loadResources();
   </script>
 </body>
 </html>
