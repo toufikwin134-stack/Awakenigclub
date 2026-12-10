@@ -1,22 +1,22 @@
 # Supabase resources page setup
 
-The static site has a resource hub at `resources.html`. It lists lessons, presentations, and exams. Approved admins can sign in and upload PDF, PPTX, or DOCX files (maximum 50 MB), and delete resources. Visitors can download published files.
+`resources.html` is a responsive, static HTML resource hub styled to match the home page. It has separate **Lessons**, **Exams**, and **Presentations** sections. Visitors can download published files without signing in; approved admins can sign in to upload or delete.
 
-## Configure the database and storage
+## One-time Supabase setup
 
-1. In the Supabase project configured in `resources.html`, open **SQL Editor**.
-2. Run the contents of [`setup.sql`](setup.sql). This creates or upgrades the tables, configures the public `club-resources` bucket with a 50 MB file limit and accepted MIME types, and applies policies that restrict uploads/deletes and publishing/deleting records to approved admins.
-3. In **Authentication → Users**, create an account for each site administrator (email/password; do not enable public sign-ups just for this page).
-4. Copy the admin user's UUID and, in SQL Editor, run:
+1. Open the Supabase project used by the site and go to **SQL Editor**.
+2. Copy the complete contents of [`setup.sql`](setup.sql) into a new query and click **Run**. It is safe to run on a new project or the earlier link-based resource setup. It creates/upgrades the tables, public storage bucket, and row/storage policies.
+3. Go to **Authentication → Users** and create an email/password account for each administrator. Do not enable public sign-ups for this page.
+4. Copy an admin's user UUID, return to **SQL Editor**, and run this once for each admin (replace the example UUID):
 
    ```sql
    insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
    ```
 
-   Only users explicitly added to `admin_users` can publish or delete. Never add an untrusted user's ID.
+Only people explicitly added to `admin_users` can upload or delete. Never add an untrusted user's ID.
 
-## Upload resources
+## Using the page
 
-Open `resources.html` on the deployed website, sign in with an approved admin account, and choose a resource type, title, optional description, and a PDF/PPTX/DOCX file of no more than 50 MB. The bucket is public so students can download published resources without signing in; its upload and delete policies still require an approved admin. Do not store sensitive or private documents in this public bucket.
+After Vercel deploys the commit, open `/resources.html`, sign in, choose Lessons, Exams, or Presentations, enter a title and description, and select a PDF, PPTX, or DOCX file no larger than 50 MB. Visitors can download published resources without an account. The public bucket means uploaded documents are public—do not upload private or sensitive files.
 
-The Supabase URL and publishable key in the page are browser-safe configuration values. Do not put a Supabase `service_role` or secret key in this static site. If you use a different Supabase project, update both values in `resources.html`.
+The URL and publishable key in `resources.html` are browser-safe configuration. Never put a Supabase `service_role` or secret key in client-side code. If using a different Supabase project, replace those two browser config values with that project's URL and publishable key.

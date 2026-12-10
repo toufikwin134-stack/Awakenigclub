@@ -2,31 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d1b2a">
   <title>Lessons & Resources | Awakening Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1b2a;background:#fbf8f4;font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}body{margin:0;line-height:1.55}a{color:inherit}.wrap{width:min(100% - 32px,960px);margin:auto}
-    header{background:#1d1b2a;color:#fff;padding:22px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}header a{text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:.85rem}
-    main{padding:48px 0 80px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:0 0 12px}h2{font-size:1.35rem;margin:0 0 12px}.intro{color:#5b5870;margin:0 0 30px;max-width:65ch}
-    .panel,.resource{background:#fff;border:1px solid #e6e0d8;border-radius:18px;padding:22px;margin:18px 0}.admin{border-top:5px solid #8dc4ff}.admin[hidden]{display:none}.admin h2{margin-bottom:4px}.hint,.muted{color:#5b5870;font-size:.92rem}.hint{margin:0 0 18px}
-    label{display:block;font-weight:650;font-size:.92rem;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:inherit;background:#fbf8f4;border:1px solid #d6d0c8;border-radius:10px;padding:11px 12px;margin:0 0 14px}input[type=file]{padding:9px}textarea{min-height:90px;resize:vertical}
-    button,.button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:11px 18px;background:#1d1b2a;color:white;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:#1d1b2a;border:1px solid #1d1b2a}
-    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{min-height:1.5em;margin:12px 0 0;color:#5b5870}.status.error{color:#a22525}.status.success{color:#21683a}
-    .resources-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:42px}.resources-head h2{font-size:1.65rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.resource{margin:0;padding:20px;display:flex;flex-direction:column;min-height:190px}.badge{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 10px;background:#e8f2ff;color:#233b5d;text-transform:capitalize;font-size:.78rem;font-weight:700}.resource h3{margin:12px 0 6px;font-size:1.15rem;line-height:1.25}.resource p{color:#5b5870;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.resource .button{margin-top:auto;align-self:flex-start}.empty{padding:24px;border:1px dashed #c9c2b9;border-radius:14px;color:#5b5870}.hidden{display:none!important}
-    @media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column}.formrow{grid-template-columns:1fr}.panel{padding:18px}}
+    :root{--bg:#FBF8F4;--surface:#FFFFFF;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#FFFFFF;font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.6}a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{background:#1D1B2A;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none}.nav a:not(.brand){font-size:14px;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+    main{padding:64px 0 88px}h1,.section-title{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}h1{font-size:clamp(42px,8vw,76px);margin:0 0 14px}.intro{font-size:18px;color:var(--muted);max-width:65ch;margin:0 0 36px}
+    .panel,.resource{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}.admin{border-top:5px solid #8DC4FF;margin:0 0 56px}.admin h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 4px}.hint,.muted{color:var(--muted);font-size:14px}.hint{margin:0 0 20px}
+    label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}input[type=file]{padding:10px}textarea{min-height:96px;resize:vertical}
+    button,.button{font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px}button:hover,.button:hover{opacity:.88}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{min-height:1.5em;margin:12px 0 0;color:var(--muted);font-size:14px}.status.error{color:#a22525}.status.success{color:#21683a}.hidden{display:none!important}
+    .resource-section{padding:0 0 48px;scroll-margin-top:24px}.section-title{font-size:clamp(34px,6vw,60px);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.resource{display:flex;flex-direction:column;min-height:210px;padding:22px}.badge{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;background:#E8F2FF;color:#233B5D;text-transform:capitalize;font-size:12px;font-weight:700}.resource h3{margin:12px 0 6px;font-size:18px;line-height:1.3}.resource p{color:var(--muted);margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.resource .button{margin-top:auto;align-self:flex-start}.delete-button{align-self:flex-start;margin-top:10px}.empty{padding:22px;border:1px dashed #c9c2b9;border-radius:14px;color:var(--muted);grid-column:1/-1}
+    @media(max-width:640px){.nav{padding:18px 16px}main{padding:42px 0 64px}.wrap{padding:0 16px}.formrow{grid-template-columns:1fr;gap:0}.panel{padding:18px}.admin{margin-bottom:42px}.resource-section{padding-bottom:36px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:1ms!important}}
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a href="index.html">AWAKENING CLUB</a><a href="index.html" style="font-weight:500;letter-spacing:0">Back to home</a></div></header>
+  <header class="nav" aria-label="Main navigation"><a class="brand" href="index.html">AWAKENING CLUB</a><a href="index.html">Back to home</a></header>
   <main class="wrap">
     <h1>Lessons & resources</h1>
-    <p class="intro">Find lessons, presentations and exam materials shared by Awakening Club. Download the files directly from this page.</p>
+    <p class="intro">Explore lessons, past exams, and presentations from Awakening Club. Download files directly—no account needed.</p>
 
-    <section class="panel admin" id="adminPanel" aria-labelledby="adminTitle">
+    <section class="panel admin" aria-labelledby="adminTitle">
       <h2 id="adminTitle">Admin publishing</h2>
-      <p class="hint">Sign in with an admin account to upload or remove resources. Accepted files: PDF, PPTX, and DOCX up to 50 MB. Admin accounts must be created and approved in Supabase first.</p>
+      <p class="hint">Approved admins can upload PDF, PPTX, or DOCX files up to 50 MB. Sign in with an account that has been added to the Supabase <code>admin_users</code> table.</p>
       <form id="loginForm">
         <div class="formrow">
           <div><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
@@ -38,24 +42,25 @@
         <form id="resourceForm">
           <div class="formrow">
             <div><label for="title">Title</label><input id="title" maxlength="160" required placeholder="e.g. Exam revision: cell biology"></div>
-            <div><label for="kind">Resource type</label><select id="kind"><option value="lesson">Lesson</option><option value="presentation">Presentation</option><option value="exam">Exam</option></select></div>
+            <div><label for="kind">Section</label><select id="kind"><option value="lesson">Lesson</option><option value="exam">Exam</option><option value="presentation">Presentation</option></select></div>
           </div>
-          <label for="description">Description (optional)</label><textarea id="description" maxlength="2000" placeholder="What should students know about this resource?"></textarea>
-          <label for="resourceFile">Select file (PDF, PPTX, or DOCX; max 50 MB)</label><input id="resourceFile" type="file" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+          <label for="description">Description</label><textarea id="description" maxlength="2000" placeholder="Briefly describe this resource"></textarea>
+          <label for="resourceFile">Choose a file (PDF, PPTX, or DOCX; max 50 MB)</label><input id="resourceFile" type="file" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
           <div class="actions"><button id="publishButton" type="submit">Upload and publish</button><button id="logoutButton" class="secondary" type="button">Sign out</button></div>
         </form>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <div class="resources-head"><h2>Published resources</h2><span id="resourceCount" class="muted"></span></div>
-    <div id="resources" class="grid" aria-live="polite"><p class="empty">Loading resources…</p></div>
+    <section class="resource-section" id="lessons" aria-labelledby="lessonsTitle"><h2 class="section-title" id="lessonsTitle">Lessons</h2><div class="grid" id="lessonList" aria-live="polite"><p class="empty">Loading lessons…</p></div></section>
+    <section class="resource-section" id="exams" aria-labelledby="examsTitle"><h2 class="section-title" id="examsTitle">Exams</h2><div class="grid" id="examList" aria-live="polite"><p class="empty">Loading exams…</p></div></section>
+    <section class="resource-section" id="presentations" aria-labelledby="presentationsTitle"><h2 class="section-title" id="presentationsTitle">Presentations</h2><div class="grid" id="presentationList" aria-live="polite"><p class="empty">Loading presentations…</p></div></section>
   </main>
 
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-    // Supabase publishable keys are intended for browser use. Keep authorization in RLS policies.
+    // Browser-safe publishable key only. Authorization is enforced by database and Storage RLS.
     const supabase = createClient(
       'https://doyznzjijczovnzacyzo.supabase.co',
       'sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU'
@@ -71,8 +76,12 @@
     const adminTools = document.querySelector('#adminTools');
     const resourceForm = document.querySelector('#resourceForm');
     const status = document.querySelector('#status');
-    const resources = document.querySelector('#resources');
     const publishButton = document.querySelector('#publishButton');
+    const lists = {
+      lesson: document.querySelector('#lessonList'),
+      exam: document.querySelector('#examList'),
+      presentation: document.querySelector('#presentationList')
+    };
 
     function setStatus(message = '', kind = '') {
       status.textContent = message;
@@ -97,7 +106,7 @@
       if (item.storage_path) {
         fileUrl = supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;
       } else if (item.resource_url && /^https?:\/\//i.test(item.resource_url)) {
-        // Keep links created before file uploads were added accessible.
+        // Previously published external links stay available after the file-upload migration.
         fileUrl = item.resource_url;
       }
       if (fileUrl) {
@@ -112,9 +121,8 @@
       if (isAdmin) {
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.className = 'secondary';
+        remove.className = 'secondary delete-button';
         remove.textContent = 'Delete';
-        remove.style.marginTop = '10px';
         remove.addEventListener('click', () => deleteResource(item));
         card.append(remove);
       }
@@ -122,45 +130,40 @@
     }
 
     async function isCurrentUserAdmin() {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return false;
-      const { data, error } = await supabase
-        .from('admin_users')
-        .select('user_id')
-        .eq('user_id', user.id)
-        .maybeSingle();
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) return false;
+      const { data, error } = await supabase.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
       if (error) {
-        setStatus('Could not verify admin access. Check the Supabase setup and RLS policies.', 'error');
+        setStatus('Could not verify admin access. Check the Supabase setup and policies.', 'error');
         return false;
       }
       return Boolean(data);
     }
 
+    function renderEmpty(list, message) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = message;
+      list.replaceChildren(empty);
+    }
+
     async function loadResources() {
       const isAdmin = await isCurrentUserAdmin();
-      const { data, error } = await supabase
-        .from('resources')
+      const { data, error } = await supabase.from('resources')
         .select('id, kind, title, description, resource_url, storage_path, file_name, created_at')
         .order('created_at', { ascending: false });
       if (error) {
-        resources.replaceChildren();
-        const message = document.createElement('p');
-        message.className = 'empty';
-        message.textContent = 'Resources could not be loaded. Run the SQL setup in supabase/setup.sql and check your project settings.';
-        resources.append(message);
-        document.querySelector('#resourceCount').textContent = '';
+        Object.values(lists).forEach(list => renderEmpty(list, 'Could not load resources. Run supabase/setup.sql and check Supabase project settings.'));
         return;
       }
-      resources.replaceChildren();
-      document.querySelector('#resourceCount').textContent = `${data.length} ${data.length === 1 ? 'resource' : 'resources'}`;
-      if (!data.length) {
-        const empty = document.createElement('p');
-        empty.className = 'empty';
-        empty.textContent = 'No resources have been published yet.';
-        resources.append(empty);
-        return;
+      for (const [kind, list] of Object.entries(lists)) {
+        const items = data.filter(item => item.kind === kind);
+        if (!items.length) {
+          renderEmpty(list, `No ${kind === 'exam' ? 'exams' : `${kind}s`} have been published yet.`);
+          continue;
+        }
+        list.replaceChildren(...items.map(item => makeResourceCard(item, isAdmin)));
       }
-      data.forEach(item => resources.append(makeResourceCard(item, isAdmin)));
     }
 
     async function refreshAdminState() {
@@ -182,20 +185,16 @@
       if (item.storage_path) {
         const { error: storageError } = await supabase.storage.from(BUCKET).remove([item.storage_path]);
         if (storageError) {
-          setStatus(`Could not delete the uploaded file: ${storageError.message}`, 'error');
+          setStatus(`Could not delete the file: ${storageError.message}`, 'error');
           return;
         }
       }
       const { error } = await supabase.from('resources').delete().eq('id', item.id);
-      if (error) {
-        setStatus(`File removed, but the resource record could not be deleted: ${error.message}`, 'error');
-      } else {
-        setStatus('Resource and uploaded file deleted.', 'success');
-      }
+      setStatus(error ? `File deleted, but resource record deletion failed: ${error.message}` : 'Resource and file deleted.', error ? 'error' : 'success');
       await loadResources();
     }
 
-    loginForm.addEventListener('submit', async (event) => {
+    loginForm.addEventListener('submit', async event => {
       event.preventDefault();
       setStatus('Signing in…');
       const { error } = await supabase.auth.signInWithPassword({
@@ -206,47 +205,36 @@
         setStatus(`Sign-in failed: ${error.message}`, 'error');
         return;
       }
-      const admin = await refreshAdminState();
-      if (admin) {
-        setStatus('Signed in. You can now upload resources.', 'success');
+      if (await refreshAdminState()) {
+        setStatus('Signed in. You can now publish resources.', 'success');
         await loadResources();
       }
     });
 
-    resourceForm.addEventListener('submit', async (event) => {
+    resourceForm.addEventListener('submit', async event => {
       event.preventDefault();
       const file = document.querySelector('#resourceFile').files[0];
-      if (!file) {
-        setStatus('Choose a PDF, PPTX, or DOCX file to upload.', 'error');
-        return;
-      }
+      if (!file) return setStatus('Choose a PDF, PPTX, or DOCX file.', 'error');
       const extension = file.name.split('.').pop().toLowerCase();
-      if (!Object.hasOwn(FILE_TYPES, extension)) {
-        setStatus('Only PDF, PPTX, and DOCX files are accepted.', 'error');
-        return;
-      }
-      if (file.size > MAX_FILE_SIZE) {
-        setStatus('The selected file is larger than the 50 MB limit.', 'error');
-        return;
-      }
-      if (file.size === 0) {
-        setStatus('The selected file is empty.', 'error');
-        return;
-      }
+      if (!Object.hasOwn(FILE_TYPES, extension)) return setStatus('Only PDF, PPTX, and DOCX files are accepted.', 'error');
+      if (!file.size || file.size > MAX_FILE_SIZE) return setStatus('The file must be greater than 0 bytes and no larger than 50 MB.', 'error');
+      if (file.type && file.type !== FILE_TYPES[extension]) return setStatus('The selected file type does not match its extension.', 'error');
 
       publishButton.disabled = true;
       setStatus('Uploading file…');
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user || !(await isCurrentUserAdmin())) {
+        publishButton.disabled = false;
+        return setStatus('Admin access is required to upload files.', 'error');
+      }
       const id = crypto.randomUUID();
-      const storagePath = `${id}/${id}.${extension}`;
+      const storagePath = `${user.id}/${id}.${extension}`;
       const { error: uploadError } = await supabase.storage.from(BUCKET).upload(storagePath, file, {
-        contentType: FILE_TYPES[extension],
-        cacheControl: '3600',
-        upsert: false
+        contentType: FILE_TYPES[extension], cacheControl: '3600', upsert: false
       });
       if (uploadError) {
         publishButton.disabled = false;
-        setStatus(`Upload failed: ${uploadError.message}`, 'error');
-        return;
+        return setStatus(`Upload failed: ${uploadError.message}`, 'error');
       }
 
       const { error: insertError } = await supabase.from('resources').insert({
@@ -262,13 +250,11 @@
       if (insertError) {
         const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([storagePath]);
         publishButton.disabled = false;
-        setStatus(`Could not publish resource: ${insertError.message}${cleanupError ? ' The uploaded file may need manual cleanup.' : ''}`, 'error');
-        return;
+        return setStatus(`Could not publish resource: ${insertError.message}${cleanupError ? ' The uploaded file may need manual cleanup.' : ''}`, 'error');
       }
-
       publishButton.disabled = false;
       resourceForm.reset();
-      setStatus('File uploaded and resource published.', 'success');
+      setStatus('File uploaded and published.', 'success');
       await loadResources();
     });
 
