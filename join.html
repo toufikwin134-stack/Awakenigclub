@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d1b2a">
+  <script>(function(){const saved=localStorage.getItem('awakening-theme');document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+  <link rel="stylesheet" href="theme.css">
   <title data-i18n-title="Join the Awakening Family | Awakening Club">Join the Awakening Family | Awakening Club</title>
   <meta name="description" content="Become a member of Awakening Club. Join a welcoming community of students ready to learn, enjoy and speak up." data-i18n-content="Become a member of Awakening Club. Join a welcoming community of students ready to learn, enjoy and speak up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#FBF8F4;--surface:#fff;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#fff;font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}body{margin:0;line-height:1.6}a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-    .nav{background:#1D1B2A;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.navlinks{display:flex;align-items:center;gap:10px 24px;list-style:none;padding:0;margin:0}.navlinks a{font-size:14px;font-weight:600;text-decoration:none}.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}.joinlink{border:2px solid #fff;border-radius:999px;padding:7px 15px;white-space:nowrap}
-    main{padding:64px 0 88px}h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;font-size:clamp(42px,8vw,76px);margin:0 0 14px}.intro{font-size:18px;color:var(--muted);max-width:65ch;margin:0 0 36px}.form-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px}.form-panel iframe{display:block;width:100%;height:3500px;border:0}
+    :root{font-family:'Inter',sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;line-height:1.6}a{color:var(--link)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{background:var(--nav-bg);color:var(--nav-text);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.nav a{color:var(--nav-text)}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.navlinks{display:flex;align-items:center;gap:10px 24px;list-style:none;padding:0;margin:0}.navlinks a{font-size:14px;font-weight:600;text-decoration:none}.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}.joinlink{border:2px solid currentColor;border-radius:999px;padding:7px 15px;white-space:nowrap}
+    main{padding:64px 0 88px}h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;font-size:clamp(42px,8vw,76px);margin:0 0 14px}.intro{font-size:18px;color:var(--muted);max-width:65ch;margin:0 0 36px}.form-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:22px;padding:16px}.form-panel iframe{display:block;width:100%;height:3500px;border:0}
     @media(max-width:640px){.nav{align-items:flex-start;flex-direction:column;padding:18px 16px}.navlinks{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px}.joinlink{padding:5px 12px}.wrap{padding:0 16px}main{padding:42px 0 64px}.form-panel{padding:8px;border-radius:16px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:1ms!important}}
     .language-switcher{display:flex;align-items:center;gap:4px;white-space:nowrap}.language-switcher button{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:5px 3px;cursor:pointer}.language-switcher button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
@@ -30,6 +32,7 @@
         <li><a href="resources.html">Resources</a></li>
         <li><a class="joinlink" href="join.html" aria-current="page">Join Us</a></li>
         <li><span class="language-switcher" aria-label="Language" data-i18n-aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-language="fr" aria-pressed="false">FR</button><span>|</span><button type="button" data-language="ar" aria-pressed="false">AR</button></span></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button></li>
       </ul>
     </nav>
   </header>
@@ -41,5 +44,6 @@
     </div>
   </main>
   <script src="site-locale.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>
