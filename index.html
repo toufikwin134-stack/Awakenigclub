@@ -61,15 +61,15 @@ form.addEventListener('submit', async function (e) {
   button.disabled = true;
   msg.textContent = 'Sending…';
   try {
-    const res = await fetch(SB_URL + '/rest/v1/join_requests', {
-      method: 'POST',
-      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: document.querySelector('#n').value,
-        email: document.querySelector('#e').value,
-        interest: document.querySelector('#i').value
-      })
-    });
+   const res = await fetch('/api/join', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    name: document.querySelector('#n').value,
+    email: document.querySelector('#e').value,
+    interest: document.querySelector('#i').value
+  })
+}); 
     if (!res.ok) throw new Error(res.status);
     form.reset();
     msg.textContent = 'Thanks! We received your request.';
