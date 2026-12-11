@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1b2a">
+  <title>Events | Awakening Club</title>
+  <meta name="description" content="Discover upcoming workshops, socials and events from Awakening Club.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#FBF8F4;--surface:#fff;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#fff;font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;line-height:1.6}a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{background:#1D1B2A;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.navlinks{display:flex;align-items:center;gap:10px 24px;list-style:none;padding:0;margin:0}.navlinks a{font-size:14px;font-weight:600;text-decoration:none}.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+    main{padding:64px 0 88px}h1,.section-title{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}h1{font-size:clamp(42px,8vw,76px);margin:0 0 14px}.intro{font-size:18px;color:var(--muted);max-width:65ch;margin:0 0 38px}
+    .panel,.event-card{background:var(--surface);border:1px solid var(--line);border-radius:22px}.admin{border-top:5px solid #8DC4FF;margin:0 0 48px;padding:24px}.admin h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 4px}.hint,.muted{color:var(--muted);font-size:14px}.hint{margin:0 0 20px}
+    label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}input[type=file]{padding:10px}input[type=checkbox]{width:auto;margin:0 7px 0 0;padding:0;vertical-align:middle}textarea{min-height:110px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button,.button{font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:11px 19px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}button:hover,.button:hover{opacity:.88}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .status{min-height:1.5em;margin:12px 0 0;color:var(--muted);font-size:14px}.status.error{color:#a22525}.status.success{color:#21683a}.hidden{display:none!important}.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:18px}.event-card{overflow:hidden;display:grid;grid-template-columns:minmax(130px,.72fr) minmax(0,1.28fr);min-height:250px}.poster{width:100%;height:100%;min-height:250px;object-fit:cover;background:#E8F2FF}.poster-placeholder{display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;background:#8DC4FF;color:var(--ink);font-family:'Anton',sans-serif;font-size:26px;text-transform:uppercase}.event-content{padding:20px;min-width:0}.category{display:inline-block;border-radius:999px;padding:3px 10px;background:#E8F2FF;color:#233B5D;text-transform:capitalize;font-size:12px;font-weight:700}.event-content h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(23px,3vw,31px);line-height:1.05;margin:10px 0}.event-meta{color:var(--muted);font-size:14px;margin:5px 0}.event-meta strong{color:var(--ink)}.event-content details{margin-top:12px}.event-content summary{font-weight:600;cursor:pointer}.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px}.register{margin-top:12px}.event-status{font-size:12px;font-weight:700;text-transform:uppercase;color:#5B5870;margin:0 0 4px}.event-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.event-admin-actions button{min-height:38px;padding:8px 14px}.empty{padding:22px;border:1px dashed #c9c2b9;border-radius:14px;color:var(--muted);grid-column:1/-1}.section-title{font-size:clamp(34px,6vw,60px);margin:0 0 20px}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+    @media(max-width:640px){.nav{align-items:flex-start;flex-direction:column;padding:18px 16px}.navlinks{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px}.wrap{padding:0 16px}main{padding:42px 0 64px}.formrow{grid-template-columns:1fr;gap:0}.admin{padding:18px;margin-bottom:38px}.event-card{grid-template-columns:1fr}.poster{height:220px;min-height:0}.poster-placeholder{height:180px}.events-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:1ms!important}}
+  </style>
+</head>
+<body>
+  <header class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">AWAKENING CLUB</a>
+    <nav aria-label="Page navigation">
+      <ul class="navlinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Upcoming events</h1>
+    <p class="intro">Join a workshop, meet new people or try something different. Open an event for details and registration information.</p>
+
+    <section class="panel admin" aria-labelledby="adminTitle">
+      <h2 id="adminTitle">Event admin</h2>
+      <p class="hint">Approved admins can create, edit, publish and delete events. Sign in with an account listed in the Supabase <code>admin_users</code> table.</p>
+      <form id="loginForm">
+        <div class="formrow">
+          <div><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+          <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        </div>
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="adminTools" class="hidden">
+        <form id="eventForm">
+          <h3 id="formTitle">Create an event</h3>
+          <div class="formrow">
+            <div><label for="title">Title</label><input id="title" maxlength="160" required></div>
+            <div><label for="category">Category</label><input id="category" maxlength="80" placeholder="Workshop, social, debate…"></div>
+          </div>
+          <div class="formrow">
+            <div><label for="startsAt">Date and time</label><input id="startsAt" type="datetime-local" required></div>
+            <div><label for="location">Location</label><input id="location" maxlength="200" required></div>
+          </div>
+          <label for="description">Description</label><textarea id="description" maxlength="5000"></textarea>
+          <label for="registrationUrl">Registration link</label><input id="registrationUrl" type="url" maxlength="2048" placeholder="https://…" required>
+          <label for="poster">Poster (PNG, JPEG or WebP; max 5 MB; required to publish)</label><input id="poster" type="file" accept="image/png,image/jpeg,image/webp">
+          <label><input id="isPublished" type="checkbox"> Publish this event</label>
+          <div class="actions">
+            <button id="saveButton" type="submit">Create event</button>
+            <button id="cancelEditButton" class="secondary hidden" type="button">Cancel edit</button>
+            <button id="logoutButton" class="secondary" type="button">Sign out</button>
+          </div>
+        </form>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="eventsTitle">
+      <h2 class="section-title" id="eventsTitle">What's on</h2>
+      <div class="events-grid" id="eventList" aria-live="polite"><p class="empty">Loading events…</p></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Awakening Club</span><span>Run by students, open to every student.</span></div></footer>
+
+  <script type="module">
+    import { supabase } from './supabase-client.js';
+
+    const BUCKET = 'club-event-posters';
+    const MAX_POSTER_SIZE = 5 * 1024 * 1024;
+    const POSTER_TYPES = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp'
+    };
+    const loginForm = document.querySelector('#loginForm');
+    const adminTools = document.querySelector('#adminTools');
+    const eventForm = document.querySelector('#eventForm');
+    const eventList = document.querySelector('#eventList');
+    const status = document.querySelector('#status');
+    const saveButton = document.querySelector('#saveButton');
+    const cancelEditButton = document.querySelector('#cancelEditButton');
+    const selectedEvent = new URLSearchParams(location.search).get('event');
+    const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
+    let editingEvent = null;
+    let currentUserIsAdmin = false;
+
+    function setStatus(message = '', kind = '') {
+      status.textContent = message;
+      status.className = `status ${kind}`;
+    }
+
+    function formatLocalDateTime(value) {
+      const date = new Date(value);
+      date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+      return date.toISOString().slice(0, 16);
+    }
+
+    function safeHttpUrl(value) {
+      if (!value) return null;
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function makeEventCard(event, isAdmin) {
+      const card = document.createElement('article');
+      card.className = 'event-card';
+      card.id = `event-${event.id}`;
+      if (event.poster_path) {
+        const poster = document.createElement('img');
+        poster.className = 'poster';
+        poster.src = supabase.storage.from(BUCKET).getPublicUrl(event.poster_path).data.publicUrl;
+        poster.alt = `Poster for ${event.title}`;
+        poster.loading = 'lazy';
+        card.append(poster);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'poster poster-placeholder';
+        placeholder.setAttribute('aria-hidden', 'true');
+        placeholder.textContent = 'Awakening Club';
+        card.append(placeholder);
+      }
+
+      const content = document.createElement('div');
+      content.className = 'event-content';
+      if (isAdmin) {
+        const publication = document.createElement('p');
+        publication.className = 'event-status';
+        publication.textContent = event.is_published ? 'Published' : 'Draft';
+        content.append(publication);
+      }
+      if (event.category) {
+        const category = document.createElement('span');
+        category.className = 'category';
+        category.textContent = event.category;
+        content.append(category);
+      }
+      const title = document.createElement('h2');
+      title.textContent = event.title;
+      const when = document.createElement('p');
+      when.className = 'event-meta';
+      const whenLabel = document.createElement('strong');
+      whenLabel.textContent = 'When: ';
+      when.append(whenLabel, dateTimeFormat.format(new Date(event.starts_at)));
+      const where = document.createElement('p');
+      where.className = 'event-meta';
+      const whereLabel = document.createElement('strong');
+      whereLabel.textContent = 'Where: ';
+      where.append(whereLabel, event.location);
+      content.append(title, when, where);
+
+      const details = document.createElement('details');
+      if (event.id === selectedEvent) details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = 'Event details';
+      details.append(summary);
+      if (event.description) {
+        const description = document.createElement('p');
+        description.className = 'description';
+        description.textContent = event.description;
+        details.append(description);
+      }
+      const registrationUrl = safeHttpUrl(event.registration_url);
+      if (registrationUrl) {
+        const register = document.createElement('a');
+        register.className = 'button register';
+        register.href = registrationUrl;
+        register.target = '_blank';
+        register.rel = 'noopener noreferrer';
+        register.textContent = 'Register';
+        details.append(register);
+      }
+      content.append(details);
+
+      if (isAdmin) {
+        const actions = document.createElement('div');
+        actions.className = 'event-admin-actions';
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'secondary';
+        edit.textContent = 'Edit';
+        edit.addEventListener('click', () => editEvent(event));
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Delete';
+        remove.addEventListener('click', () => deleteEvent(event));
+        actions.append(edit, remove);
+        content.append(actions);
+      }
+      card.append(content);
+      return card;
+    }
+
+    function showEmpty(message) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = message;
+      eventList.replaceChildren(empty);
+    }
+
+    async function loadEvents() {
+      let query = supabase
+        .from('events')
+        .select('id,title,description,starts_at,location,category,registration_url,poster_path,is_published')
+        .order('starts_at', { ascending: true });
+      if (!currentUserIsAdmin) {
+        query = query.eq('is_published', true).gte('starts_at', new Date().toISOString());
+      }
+      const { data, error } = await query;
+      if (error) {
+        showEmpty('Events could not be loaded. Check the Supabase event setup and try again.');
+        return;
+      }
+      if (!data.length) {
+        showEmpty(currentUserIsAdmin ? 'No events yet. Create one above.' : 'No upcoming events are published yet. Check back soon.');
+        return;
+      }
+      eventList.replaceChildren(...data.map(event => makeEventCard(event, currentUserIsAdmin)));
+      if (selectedEvent) {
+        document.querySelector(`#event-${CSS.escape(selectedEvent)}`)?.scrollIntoView({ block: 'center' });
+      }
+    }
+
+    async function isCurrentUserAdmin() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) return false;
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (error) {
+        setStatus('Could not verify admin access. Check the Supabase admin setup and policies.', 'error');
+        return false;
+      }
+      return Boolean(data);
+    }
+
+    async function refreshAdminState() {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) {
+        setStatus(`Could not check sign-in status: ${error.message}`, 'error');
+        return false;
+      }
+      if (!session) {
+        currentUserIsAdmin = false;
+        loginForm.classList.remove('hidden');
+        adminTools.classList.add('hidden');
+        return false;
+      }
+      currentUserIsAdmin = await isCurrentUserAdmin();
+      loginForm.classList.toggle('hidden', currentUserIsAdmin);
+      adminTools.classList.toggle('hidden', !currentUserIsAdmin);
+      if (!currentUserIsAdmin) setStatus('This account is signed in but is not approved as a site admin.', 'error');
+      return currentUserIsAdmin;
+    }
+
+    function resetEventForm() {
+      editingEvent = null;
+      eventForm.reset();
+      document.querySelector('#formTitle').textContent = 'Create an event';
+      saveButton.textContent = 'Create event';
+      cancelEditButton.classList.add('hidden');
+    }
+
+    function editEvent(event) {
+      editingEvent = event;
+      document.querySelector('#title').value = event.title;
+      document.querySelector('#category').value = event.category || '';
+      document.querySelector('#startsAt').value = formatLocalDateTime(event.starts_at);
+      document.querySelector('#location').value = event.location;
+      document.querySelector('#description').value = event.description || '';
+      document.querySelector('#registrationUrl').value = event.registration_url || '';
+      document.querySelector('#poster').value = '';
+      document.querySelector('#isPublished').checked = event.is_published;
+      document.querySelector('#formTitle').textContent = 'Edit event';
+      saveButton.textContent = 'Save changes';
+      cancelEditButton.classList.remove('hidden');
+      eventForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function uploadPoster(file, userId) {
+      if (!Object.hasOwn(POSTER_TYPES, file.type)) throw new Error('Choose a PNG, JPEG or WebP image.');
+      if (!file.size || file.size > MAX_POSTER_SIZE) throw new Error('The poster must be greater than 0 bytes and no larger than 5 MB.');
+      const path = `${userId}/${crypto.randomUUID()}.${POSTER_TYPES[file.type]}`;
+      const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
+        contentType: file.type,
+        cacheControl: '3600',
+        upsert: false
+      });
+      if (error) throw new Error(`Poster upload failed: ${error.message}`);
+      return path;
+    }
+
+    async function saveEvent(event) {
+      event.preventDefault();
+      if (!currentUserIsAdmin) return setStatus('Admin access is required to manage events.', 'error');
+      const startsAtInput = document.querySelector('#startsAt').value;
+      const registrationInput = document.querySelector('#registrationUrl').value.trim();
+      const registrationUrl = safeHttpUrl(registrationInput);
+      if (registrationInput && !registrationUrl) return setStatus('Enter a valid http or https registration URL.', 'error');
+      if (!registrationUrl) return setStatus('A registration link is required for every event.', 'error');
+      const publishEvent = document.querySelector('#isPublished').checked;
+      const file = document.querySelector('#poster').files[0];
+      if (publishEvent && !file && !editingEvent?.poster_path) {
+        return setStatus('Upload a poster before publishing this event.', 'error');
+      }
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) return setStatus('Could not verify the signed-in admin. Please sign in again.', 'error');
+
+      saveButton.disabled = true;
+      setStatus(editingEvent ? 'Saving event…' : 'Creating event…');
+      let newPosterPath = null;
+      try {
+        if (file) newPosterPath = await uploadPoster(file, user.id);
+        const values = {
+          title: document.querySelector('#title').value.trim(),
+          category: document.querySelector('#category').value.trim() || null,
+          starts_at: new Date(startsAtInput).toISOString(),
+          location: document.querySelector('#location').value.trim(),
+          description: document.querySelector('#description').value.trim() || null,
+          registration_url: registrationUrl,
+          is_published: publishEvent
+        };
+        if (newPosterPath) values.poster_path = newPosterPath;
+        const result = editingEvent
+          ? await supabase.from('events').update(values).eq('id', editingEvent.id)
+          : await supabase.from('events').insert({ ...values, created_by: user.id });
+        if (result.error) {
+          let cleanupMessage = '';
+          if (newPosterPath) {
+            const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([newPosterPath]);
+            if (cleanupError) cleanupMessage = ' The uploaded poster may need manual cleanup.';
+          }
+          throw new Error(`Could not save event: ${result.error.message}${cleanupMessage}`);
+        }
+        if (newPosterPath && editingEvent?.poster_path) {
+          const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([editingEvent.poster_path]);
+          if (cleanupError) setStatus(`Event saved, but the previous poster could not be removed: ${cleanupError.message}`, 'error');
+          else setStatus('Event saved.', 'success');
+        } else {
+          setStatus('Event saved.', 'success');
+        }
+        resetEventForm();
+        await loadEvents();
+      } catch (error) {
+        setStatus(error.message || 'Could not save event.', 'error');
+      } finally {
+        saveButton.disabled = false;
+      }
+    }
+
+    async function deleteEvent(event) {
+      if (!window.confirm(`Delete "${event.title}"? This cannot be undone.`)) return;
+      const { error } = await supabase.from('events').delete().eq('id', event.id);
+      if (error) {
+        setStatus(`Could not delete event: ${error.message}`, 'error');
+        return;
+      }
+      if (event.poster_path) {
+        const { error: storageError } = await supabase.storage.from(BUCKET).remove([event.poster_path]);
+        if (storageError) {
+          setStatus(`Event deleted, but its poster could not be removed: ${storageError.message}`, 'error');
+          await loadEvents();
+          return;
+        }
+      }
+      setStatus('Event deleted.', 'success');
+      await loadEvents();
+    }
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      setStatus('Signing in…');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.querySelector('#email').value,
+        password: document.querySelector('#password').value
+      });
+      if (error) {
+        setStatus(`Sign-in failed: ${error.message}`, 'error');
+        return;
+      }
+      if (await refreshAdminState()) {
+        setStatus('Signed in. You can now manage events.', 'success');
+        await loadEvents();
+      }
+    });
+    eventForm.addEventListener('submit', saveEvent);
+    cancelEditButton.addEventListener('click', resetEventForm);
+    document.querySelector('#logoutButton').addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) setStatus(`Sign-out failed: ${error.message}`, 'error');
+      else setStatus('Signed out.', 'success');
+      await refreshAdminState();
+      await loadEvents();
+    });
+    supabase.auth.onAuthStateChange(() => {
+      window.setTimeout(async () => {
+        await refreshAdminState();
+        await loadEvents();
+      }, 0);
+    });
+
+    await refreshAdminState();
+    await loadEvents();
+  </script>
+</body>
+</html>

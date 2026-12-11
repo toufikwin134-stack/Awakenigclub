@@ -140,5 +140,96 @@ create policy "Admins can delete club resource files"
 
 commit;
 
+-- Events are publicly readable only while published and upcoming. Event admins
+-- reuse the same admin_users table and is_site_admin() function as resources.
+begin;
+
+create table if not exists public.events (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(btrim(title)) between 1 and 160),
+  description text check (description is null or char_length(description) <= 5000),
+  starts_at timestamptz not null,
+  location text not null check (char_length(btrim(location)) between 1 and 200),
+  category text check (category is null or char_length(category) <= 80),
+  registration_url text not null check (registration_url ~* '^https?://'),
+  poster_path text,
+  is_published boolean not null default false,
+  created_by uuid not null default auth.uid() references auth.users (id),
+  created_at timestamptz not null default now(),
+  check (not is_published or poster_path is not null)
+);
+
+create index if not exists events_published_starts_at_idx
+  on public.events (is_published, starts_at);
+
+alter table public.events enable row level security;
+revoke all on table public.events from anon, authenticated;
+grant select on table public.events to anon, authenticated;
+grant insert, update, delete on table public.events to authenticated;
+
+drop policy if exists "Anyone can read published upcoming events and admins can read all" on public.events;
+create policy "Anyone can read published upcoming events and admins can read all"
+  on public.events for select to anon, authenticated
+  using (
+    (is_published and starts_at >= now())
+    or (select public.is_site_admin())
+  );
+
+drop policy if exists "Admins can create events" on public.events;
+create policy "Admins can create events"
+  on public.events for insert to authenticated
+  with check (
+    (select public.is_site_admin())
+    and created_by = (select auth.uid())
+    and (
+      poster_path is null
+      or poster_path like (select auth.uid()::text) || '/%'
+    )
+  );
+
+drop policy if exists "Admins can update events" on public.events;
+create policy "Admins can update events"
+  on public.events for update to authenticated
+  using ((select public.is_site_admin()))
+  with check ((select public.is_site_admin()));
+
+drop policy if exists "Admins can delete events" on public.events;
+create policy "Admins can delete events"
+  on public.events for delete to authenticated
+  using ((select public.is_site_admin()));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'club-event-posters',
+  'club-event-posters',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp']
+)
+on conflict (id) do update set
+  name = excluded.name,
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Admins can upload event posters" on storage.objects;
+create policy "Admins can upload event posters"
+  on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'club-event-posters'
+    and (select public.is_site_admin())
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+
+drop policy if exists "Admins can delete event posters" on storage.objects;
+create policy "Admins can delete event posters"
+  on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'club-event-posters'
+    and (select public.is_site_admin())
+  );
+
+commit;
+
 -- Admin provisioning (run separately after creating the account in Authentication > Users):
 -- insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
