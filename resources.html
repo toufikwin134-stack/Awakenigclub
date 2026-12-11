@@ -1,37 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d1b2a">
-  <title>Lessons & Resources | Awakening Club</title>
+  <script>(function(){const saved=localStorage.getItem('awakening-theme');document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+  <link rel="stylesheet" href="theme.css">
+  <title data-i18n-title="Lessons & Resources | Awakening Club">Lessons & Resources | Awakening Club</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#FBF8F4;--surface:#FFFFFF;--ink:#1D1B2A;--muted:#5B5870;--line:#E6E0D8;--accent:#1D1B2A;--on-accent:#FFFFFF;font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.6}a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-    .nav{background:#1D1B2A;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none}.nav a:not(.brand){font-size:14px;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+    :root{font-family:'Inter',sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.6}a{color:var(--link)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{background:var(--nav-bg);color:var(--nav-text);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px max(20px,calc((100vw - 1016px)/2))}.nav a{color:var(--nav-text)}.brand{font-weight:700;font-size:13px;letter-spacing:.14em;text-decoration:none}.nav a:not(.brand){font-size:14px;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
     main{padding:64px 0 88px}h1,.section-title{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}h1{font-size:clamp(42px,8vw,76px);margin:0 0 14px}.intro{font-size:18px;color:var(--muted);max-width:65ch;margin:0 0 36px}
-    .panel,.resource{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}.admin{border-top:5px solid #8DC4FF;margin:0 0 56px}.admin h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 4px}.hint,.muted{color:var(--muted);font-size:14px}.hint{margin:0 0 20px}
-    label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}input[type=file]{padding:10px}textarea{min-height:96px;resize:vertical}
-    button,.button{font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px}button:hover,.button:hover{opacity:.88}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{min-height:1.5em;margin:12px 0 0;color:var(--muted);font-size:14px}.status.error{color:#a22525}.status.success{color:#21683a}.hidden{display:none!important}
-    .join-requests{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}.join-requests h3{margin:0 0 4px;font-size:21px}.request-list{display:grid;gap:12px;margin-top:16px}.request{border:1px solid var(--line);border-radius:14px;padding:16px}.request h4{margin:0 0 4px;font-size:17px}.request p{margin:4px 0;overflow-wrap:anywhere}.request time{color:var(--muted);font-size:13px}.request-actions{display:flex;gap:8px;margin-top:12px}.request-actions button{min-height:38px;padding:8px 16px}.request-actions .reject{background:transparent;color:#a22525;border:1.5px solid #a22525}
-    .resource-section{padding:0 0 48px;scroll-margin-top:24px}.section-title{font-size:clamp(34px,6vw,60px);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.resource{display:flex;flex-direction:column;min-height:210px;padding:22px}.badge{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;background:#E8F2FF;color:#233B5D;text-transform:capitalize;font-size:12px;font-weight:700}.resource h3{margin:12px 0 6px;font-size:18px;line-height:1.3}.resource p{color:var(--muted);margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.resource .button{margin-top:auto;align-self:flex-start}.delete-button{align-self:flex-start;margin-top:10px}.empty{padding:22px;border:1px dashed #c9c2b9;border-radius:14px;color:var(--muted);grid-column:1/-1}
+    .panel,.resource{background:var(--card-bg);border:1px solid var(--card-border);border-radius:22px;padding:24px}.admin{border-top:5px solid var(--admin-accent);margin:0 0 56px}.admin h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 4px}.hint,.muted{color:var(--muted);font-size:14px}.hint{margin:0 0 20px}
+    label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;color:var(--input-text);background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;padding:12px 14px;margin:0 0 16px}input[type=file]{padding:10px}textarea{min-height:96px;resize:vertical}
+    button,.button{font:inherit;font-weight:600;background:var(--button-bg);color:var(--button-text);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px}button:hover,.button:hover{opacity:.88}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{min-height:1.5em;margin:12px 0 0;color:var(--muted);font-size:14px}.status.error{color:var(--status-error)}.status.success{color:var(--status-success)}.hidden{display:none!important}
+    .join-requests{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}.join-requests h3{margin:0 0 4px;font-size:21px}.request-list{display:grid;gap:12px;margin-top:16px}.request{border:1px solid var(--card-border);border-radius:14px;padding:16px}.request h4{margin:0 0 4px;font-size:17px}.request p{margin:4px 0;overflow-wrap:anywhere}.request time{color:var(--muted);font-size:13px}.request-actions{display:flex;gap:8px;margin-top:12px}.request-actions button{min-height:38px;padding:8px 16px}.request-actions .reject{background:transparent;color:var(--danger);border:1.5px solid var(--danger)}
+    .resource-section{padding:0 0 48px;scroll-margin-top:24px}.section-title{font-size:clamp(34px,6vw,60px);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.resource{display:flex;flex-direction:column;min-height:210px;padding:22px}.badge{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;background:var(--badge-bg);color:var(--badge-text);text-transform:capitalize;font-size:12px;font-weight:700}.resource h3{margin:12px 0 6px;font-size:18px;line-height:1.3}.resource p{color:var(--muted);margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.resource .button{margin-top:auto;align-self:flex-start}.delete-button{align-self:flex-start;margin-top:10px}.empty{padding:22px;border:1px dashed var(--empty-border);border-radius:14px;color:var(--muted);grid-column:1/-1}
     @media(max-width:640px){.nav{padding:18px 16px}main{padding:42px 0 64px}.wrap{padding:0 16px}.formrow{grid-template-columns:1fr;gap:0}.panel{padding:18px}.admin{margin-bottom:42px}.resource-section{padding-bottom:36px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:1ms!important}}
+    .language-switcher{display:flex;align-items:center;gap:4px;white-space:nowrap}.language-switcher button{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:5px 3px;cursor:pointer}.language-switcher button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+    html[dir=rtl] body{font-family:'Noto Sans Arabic',sans-serif;text-align:right}html[dir=rtl] h1,html[dir=rtl] .section-title,html[dir=rtl] .admin h2{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;text-transform:none;letter-spacing:0;line-height:1.35}html[dir=rtl] .nav{direction:rtl}html[dir=rtl] .resource .button,html[dir=rtl] .badge,html[dir=rtl] .actions{direction:rtl}html[dir=rtl] .request-actions{flex-direction:row-reverse}
+    .language-switcher button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    fieldset.event-language{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;min-width:0}fieldset.event-language legend{font-weight:700;padding:0 8px}
   </style>
 </head>
 <body>
-  <header class="nav" aria-label="Main navigation"><a class="brand" href="index.html">AWAKENING CLUB</a><a href="index.html" aria-label="Home">Home</a></header>
+  <header class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation"><a class="brand" href="index.html">AWAKENING CLUB</a><nav aria-label="Page navigation" data-i18n-aria-label="Page navigation"><a href="index.html" aria-label="Home" data-i18n-aria-label="Home">Home</a> <span class="language-switcher" aria-label="Language" data-i18n-aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-language="fr" aria-pressed="false">FR</button><span>|</span><button type="button" data-language="ar" aria-pressed="false">AR</button></span> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button></nav></header>
   <main class="wrap">
     <h1>Lessons & resources</h1>
     <p class="intro">Explore lessons, past exams, and presentations from Awakening Club. Download files directly—no account needed.</p>
 
     <section class="panel admin" aria-labelledby="adminTitle">
       <h2 id="adminTitle">Admin publishing</h2>
-      <p class="hint">Approved admins can upload PDF, PPTX, or DOCX files up to 50 MB. Sign in with an account that has been added to the Supabase <code>admin_users</code> table.</p>
+      <p class="hint">Approved admins can upload PDF, PPTX, or DOCX files up to 50 MB. Sign in with an account that has been added to the Supabase admin_users table.</p>
       <form id="loginForm">
         <div class="formrow">
           <div><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
@@ -42,13 +48,43 @@
       <div id="adminTools" class="hidden">
         <form id="resourceForm">
           <div class="formrow">
-            <div><label for="title">Title</label><input id="title" maxlength="160" required placeholder="e.g. Exam revision: cell biology"></div>
+            <div><label for="title">Title</label><input id="title" maxlength="160" required placeholder="e.g. Exam revision: cell biology" data-i18n-placeholder="e.g. Exam revision: cell biology"></div>
             <div><label for="kind">Section</label><select id="kind"><option value="lesson">Lesson</option><option value="exam">Exam</option><option value="presentation">Presentation</option></select></div>
           </div>
-          <label for="description">Description</label><textarea id="description" maxlength="2000" placeholder="Briefly describe this resource"></textarea>
+          <label for="description">Description</label><textarea id="description" maxlength="2000" placeholder="Briefly describe this resource" data-i18n-placeholder="Briefly describe this resource"></textarea>
           <label for="resourceFile">Choose a file (PDF, PPTX, or DOCX; max 50 MB)</label><input id="resourceFile" type="file" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
           <div class="actions"><button id="publishButton" type="submit">Upload and publish</button><button id="logoutButton" class="secondary" type="button">Sign out</button></div>
         </form>
+        <section class="join-requests" aria-labelledby="eventAdminTitle">
+          <h3 id="eventAdminTitle">Event management</h3>
+          <p class="hint">Publish upcoming events in English, French, and Arabic.</p>
+          <form id="eventForm">
+            <fieldset class="event-language" lang="en" dir="ltr"><legend>English</legend>
+              <label for="eventTitleEn">Event title</label><input id="eventTitleEn" maxlength="160" required>
+              <label for="eventDescriptionEn">Event description</label><textarea id="eventDescriptionEn" maxlength="2000" required></textarea>
+              <label for="eventLocationEn">Event location</label><input id="eventLocationEn" maxlength="240">
+            </fieldset>
+            <fieldset class="event-language" lang="fr" dir="ltr"><legend>French</legend>
+              <label for="eventTitleFr">Event title</label><input id="eventTitleFr" maxlength="160" required>
+              <label for="eventDescriptionFr">Event description</label><textarea id="eventDescriptionFr" maxlength="2000" required></textarea>
+              <label for="eventLocationFr">Event location</label><input id="eventLocationFr" maxlength="240">
+            </fieldset>
+            <fieldset class="event-language" lang="ar" dir="rtl"><legend>Arabic</legend>
+              <label for="eventTitleAr">Event title</label><input id="eventTitleAr" maxlength="160" required>
+              <label for="eventDescriptionAr">Event description</label><textarea id="eventDescriptionAr" maxlength="2000" required></textarea>
+              <label for="eventLocationAr">Event location</label><input id="eventLocationAr" maxlength="240">
+            </fieldset>
+            <div class="formrow">
+              <div><label for="eventStartsAt">Start date and time</label><input id="eventStartsAt" type="datetime-local" required></div>
+              <div><label for="eventEndsAt">End date and time (optional)</label><input id="eventEndsAt" type="datetime-local"></div>
+            </div>
+            <label for="eventRegistrationUrl">Registration link (optional)</label><input id="eventRegistrationUrl" type="url" placeholder="https://">
+            <button id="publishEventButton" type="submit">Publish event</button>
+            <p id="eventStatus" class="status" role="status" aria-live="polite"></p>
+          </form>
+          <h3>Published events</h3>
+          <div id="adminEventList" class="request-list" aria-live="polite"></div>
+        </section>
         <section class="join-requests" aria-labelledby="joinRequestsTitle">
           <h3 id="joinRequestsTitle">Join requests</h3>
           <p class="hint">Review requests submitted through the public join form.</p>
@@ -64,29 +100,77 @@
     <section class="resource-section" id="presentations" aria-labelledby="presentationsTitle"><h2 class="section-title" id="presentationsTitle">Presentations</h2><div class="grid" id="presentationList" aria-live="polite"><p class="empty">Loading presentations…</p></div></section>
   </main>
 
+  <script src="site-locale.js"></script>
+  <script src="theme.js"></script>
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
     const supabase = createClient('https://doyznzjijczovnzacyzo.supabase.co','sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU');
     const BUCKET='club-resources',MAX_FILE_SIZE=50*1024*1024;
     const FILE_TYPES={pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
-    const loginForm=document.querySelector('#loginForm'),adminTools=document.querySelector('#adminTools'),resourceForm=document.querySelector('#resourceForm'),status=document.querySelector('#status'),publishButton=document.querySelector('#publishButton'),joinRequestList=document.querySelector('#joinRequestList'),joinRequestStatus=document.querySelector('#joinRequestStatus');
+    const loginForm=document.querySelector('#loginForm'),adminTools=document.querySelector('#adminTools'),resourceForm=document.querySelector('#resourceForm'),status=document.querySelector('#status'),publishButton=document.querySelector('#publishButton'),joinRequestList=document.querySelector('#joinRequestList'),joinRequestStatus=document.querySelector('#joinRequestStatus'),eventForm=document.querySelector('#eventForm'),eventStatus=document.querySelector('#eventStatus'),adminEventList=document.querySelector('#adminEventList'),publishEventButton=document.querySelector('#publishEventButton');
+    const t=window.awakeningLocale.translate;
     const lists={lesson:document.querySelector('#lessonList'),exam:document.querySelector('#examList'),presentation:document.querySelector('#presentationList')};
-    function setStatus(message='',kind=''){status.textContent=message;status.className=`status ${kind}`}
-    function setJoinRequestStatus(message='',kind=''){joinRequestStatus.textContent=message;joinRequestStatus.className=`status ${kind}`}
-    function makeResourceCard(item,isAdmin){const card=document.createElement('article');card.className='resource';const badge=document.createElement('span');badge.className='badge';badge.textContent=item.kind;const title=document.createElement('h3');title.textContent=item.title;card.append(badge,title);if(item.description){const description=document.createElement('p');description.textContent=item.description;card.append(description)}let fileUrl=null;if(item.storage_path)fileUrl=supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;else if(item.resource_url&&/^https?:\/\//i.test(item.resource_url))fileUrl=item.resource_url;if(fileUrl){const download=document.createElement('a');download.className='button';download.href=fileUrl;download.target='_blank';download.rel='noopener noreferrer';download.textContent=item.file_name?`Download ${item.file_name}`:'Open resource';card.append(download)}if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.className='secondary delete-button';remove.textContent='Delete';remove.addEventListener('click',()=>deleteResource(item));card.append(remove)}return card}
+    function localizeMessage(message){if(t(message)!==message)return t(message);for(const prefix of ['Sign-in failed: ','Upload failed: ','Could not publish resource: ','Could not update request: ','Could not load join requests: ','Could not delete the file: ','File deleted, but resource record deletion failed: ','Could not publish event: ','Could not delete event: '])if(message.startsWith(prefix))return t(prefix)+message.slice(prefix.length);if(message==='Accepting request…')return `${t('Accepting')}${t(' request…')}`;if(message==='Rejecting request…')return `${t('Rejecting')}${t(' request…')}`;return message}
+    function setStatus(message='',kind=''){status.textContent=localizeMessage(message);status.className=`status ${kind}`}
+    function setJoinRequestStatus(message='',kind=''){joinRequestStatus.textContent=localizeMessage(message);joinRequestStatus.className=`status ${kind}`}
+    function setEventStatus(message='',kind=''){eventStatus.textContent=localizeMessage(message);eventStatus.className=`status ${kind}`}
+    function makeResourceCard(item,isAdmin){const card=document.createElement('article');card.className='resource';const badge=document.createElement('span');badge.className='badge';badge.textContent=t(item.kind==='lesson'?'Lesson':item.kind==='exam'?'Exam':'Presentation');const title=document.createElement('h3');title.textContent=item.title;card.append(badge,title);if(item.description){const description=document.createElement('p');description.textContent=item.description;card.append(description)}let fileUrl=null;if(item.storage_path)fileUrl=supabase.storage.from(BUCKET).getPublicUrl(item.storage_path).data.publicUrl;else if(item.resource_url&&/^https?:\/\//i.test(item.resource_url))fileUrl=item.resource_url;if(fileUrl){const download=document.createElement('a');download.className='button';download.href=fileUrl;download.target='_blank';download.rel='noopener noreferrer';download.textContent=item.file_name?`${t('Download ')}${item.file_name}`:t('Open resource');card.append(download)}if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.className='secondary delete-button';remove.textContent=t('Delete');remove.addEventListener('click',()=>deleteResource(item));card.append(remove)}return card}
     async function isCurrentUserAdmin(){const{data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user)return false;const{data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error){setStatus('Could not verify admin access. Check the Supabase setup and policies.','error');return false}return Boolean(data)}
-    function renderEmpty(list,message){const empty=document.createElement('p');empty.className='empty';empty.textContent=message;list.replaceChildren(empty)}
+    function renderEmpty(list,message){const empty=document.createElement('p');empty.className='empty';empty.textContent=t(message);list.replaceChildren(empty)}
     async function loadResources(){const isAdmin=await isCurrentUserAdmin();const{data,error}=await supabase.from('resources').select('id,kind,title,description,resource_url,storage_path,file_name,created_at').order('created_at',{ascending:false});if(error){Object.values(lists).forEach(list=>renderEmpty(list,'Could not load resources. Run supabase/setup.sql and check Supabase project settings.'));return}for(const[kind,list]of Object.entries(lists)){const items=data.filter(item=>item.kind===kind);if(!items.length){renderEmpty(list,`No ${kind==='exam'?'exams':`${kind}s`} have been published yet.`);continue}list.replaceChildren(...items.map(item=>makeResourceCard(item,isAdmin)))}}
-    function makeJoinRequestCard(request){const card=document.createElement('article');card.className='request';const name=document.createElement('h4');name.textContent=request.name;const email=document.createElement('p');email.textContent=request.email;const interest=document.createElement('p');interest.textContent=`Interest: ${request.interest}`;const created=document.createElement('time');created.dateTime=request.created_at;created.textContent=new Date(request.created_at).toLocaleString();const currentStatus=document.createElement('p');currentStatus.textContent=`Status: ${request.status}`;const id=document.createElement('p');id.textContent=`ID: ${request.id}`;card.append(name,email,interest,currentStatus,created,id);if(request.status==='accepted'||request.status==='rejected'){const accepted=request.status==='accepted';const subject=accepted?'Your Awakening Club join request was accepted':'Your Awakening Club join request was not accepted';const body=accepted?`Hello ${request.name},\n\nYour request to join Awakening Club has been accepted. We look forward to seeing you at an upcoming meeting.\n\nAwakening Club`:`Hello ${request.name},\n\nThank you for your interest in Awakening Club. Unfortunately, we are unable to accept your request at this time.\n\nAwakening Club`;const link=document.createElement('a');link.href=`mailto:${encodeURIComponent(request.email)}?${new URLSearchParams({subject,body})}`;link.textContent='Email applicant';card.append(link)}const actions=document.createElement('div');actions.className='request-actions';if(request.status!=='accepted'&&request.status!=='rejected'){for(const[nextStatus,label]of[['accepted','Accept'],['rejected','Reject']]){const button=document.createElement('button');button.type='button';button.textContent=label;if(nextStatus==='rejected')button.className='reject';button.addEventListener('click',()=>updateJoinRequest(request.id,nextStatus,actions));actions.append(button)}}if(actions.childElementCount)card.append(actions);return card}
-    async function loadJoinRequests(){joinRequestList.replaceChildren();setJoinRequestStatus('Loading join requests…');const{data,error}=await supabase.from('join_requests').select('id,name,email,interest,status,created_at').order('created_at',{ascending:false});if(error){setJoinRequestStatus(`Could not load join requests: ${error.message}`,'error');return}if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No join requests yet.';joinRequestList.append(empty);setJoinRequestStatus();return}joinRequestList.replaceChildren(...data.map(makeJoinRequestCard));setJoinRequestStatus()}
+    function makeJoinRequestCard(request){const card=document.createElement('article');card.className='request';const name=document.createElement('h4');name.textContent=request.name;const email=document.createElement('p');email.textContent=request.email;const interest=document.createElement('p');interest.textContent=`${t('Interest: ')}${request.interest}`;const created=document.createElement('time');created.dateTime=request.created_at;created.textContent=window.awakeningLocale.formatDate(request.created_at,{dateStyle:'medium',timeStyle:'short'});const currentStatus=document.createElement('p');currentStatus.textContent=`${t('Status: ')}${t(request.status)}`;const id=document.createElement('p');id.textContent=`${t('ID: ')}${request.id}`;card.append(name,email,interest,currentStatus,created,id);if(request.status==='accepted'||request.status==='rejected'){const accepted=request.status==='accepted';const subject=accepted?'Your Awakening Club join request was accepted':'Your Awakening Club join request was not accepted';const body=accepted?`Hello ${request.name},\n\nYour request to join Awakening Club has been accepted. We look forward to seeing you at an upcoming meeting.\n\nAwakening Club`:`Hello ${request.name},\n\nThank you for your interest in Awakening Club. Unfortunately, we are unable to accept your request at this time.\n\nAwakening Club`;const link=document.createElement('a');link.href=`mailto:${encodeURIComponent(request.email)}?${new URLSearchParams({subject,body})}`;link.textContent=t('Email applicant');card.append(link)}const actions=document.createElement('div');actions.className='request-actions';if(request.status!=='accepted'&&request.status!=='rejected'){for(const[nextStatus,label]of[['accepted','Accept'],['rejected','Reject']]){const button=document.createElement('button');button.type='button';button.textContent=t(label);if(nextStatus==='rejected')button.className='reject';button.addEventListener('click',()=>updateJoinRequest(request.id,nextStatus,actions));actions.append(button)}}if(actions.childElementCount)card.append(actions);return card}
+    async function loadJoinRequests(){joinRequestList.replaceChildren();setJoinRequestStatus('Loading join requests…');const{data,error}=await supabase.from('join_requests').select('id,name,email,interest,status,created_at').order('created_at',{ascending:false});if(error){setJoinRequestStatus(`Could not load join requests: ${error.message}`,'error');return}if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('No join requests yet.');joinRequestList.append(empty);setJoinRequestStatus();return}joinRequestList.replaceChildren(...data.map(makeJoinRequestCard));setJoinRequestStatus()}
     async function updateJoinRequest(id,nextStatus,actions){actions.querySelectorAll('button').forEach(button=>button.disabled=true);setJoinRequestStatus(`${nextStatus==='accepted'?'Accepting':'Rejecting'} request…`);const{error}=await supabase.from('join_requests').update({status:nextStatus}).eq('id',id);if(error){actions.querySelectorAll('button').forEach(button=>button.disabled=false);setJoinRequestStatus(`Could not update request: ${error.message}`,'error');return}await loadJoinRequests();setJoinRequestStatus(`Request ${nextStatus}.`,'success')}
+    function makeAdminEventCard(event){const card=document.createElement('article');card.className='request';const title=document.createElement('h4');title.textContent=event.title_en;const date=document.createElement('time');date.dateTime=event.starts_at;date.textContent=window.awakeningLocale.formatDate(event.starts_at,{dateStyle:'medium',timeStyle:'short'});const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent=t('Delete');remove.addEventListener('click',()=>deleteEvent(event.id));card.append(title,date,remove);return card}
+    async function loadEvents(){const{data,error}=await supabase.from('events').select('id,title_en,starts_at').order('starts_at',{ascending:true});if(error){adminEventList.replaceChildren();setEventStatus(`Could not load events.`,'error');return}setEventStatus();if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('No published events yet.');adminEventList.replaceChildren(empty);return}adminEventList.replaceChildren(...data.map(makeAdminEventCard))}
+    async function deleteEvent(id){if(!window.confirm(t('Delete this event? This cannot be undone.')))return;const{error}=await supabase.from('events').delete().eq('id',id);if(error){setEventStatus(`Could not delete event: ${error.message}`,'error');return}setEventStatus('Event deleted.','success');await loadEvents()}
+    eventForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const start=new Date(document.querySelector('#eventStartsAt').value);
+      const endValue=document.querySelector('#eventEndsAt').value;
+      const end=endValue?new Date(endValue):null;
+      const registrationUrl=document.querySelector('#eventRegistrationUrl').value.trim();
+      const translations=['#eventTitleEn','#eventTitleFr','#eventTitleAr','#eventDescriptionEn','#eventDescriptionFr','#eventDescriptionAr'];
+      if(translations.some(selector=>!document.querySelector(selector).value.trim())){
+        setEventStatus('You must fill out all six translated title and description fields.','error');
+        return;
+      }
+      if(end&&end<start){setEventStatus('End date and time must be after the start.','error');return}
+      if(registrationUrl&&!/^https:\/\//i.test(registrationUrl)){setEventStatus('Enter a valid registration URL (https://).','error');return}
+      publishEventButton.disabled=true;
+      setEventStatus('Publishing event…');
+      const{data:{user},error:userError}=await supabase.auth.getUser();
+      if(userError||!user||!(await isCurrentUserAdmin())){
+        publishEventButton.disabled=false;
+        setEventStatus('Admin access is required to manage events.','error');
+        return;
+      }
+      const value=id=>document.querySelector(id).value.trim()||null;
+      const{error}=await supabase.from('events').insert({
+        title_en:value('#eventTitleEn'),title_fr:value('#eventTitleFr'),title_ar:value('#eventTitleAr'),
+        description_en:value('#eventDescriptionEn'),description_fr:value('#eventDescriptionFr'),description_ar:value('#eventDescriptionAr'),
+        location_en:value('#eventLocationEn'),location_fr:value('#eventLocationFr'),location_ar:value('#eventLocationAr'),
+        starts_at:start.toISOString(),ends_at:end?end.toISOString():null,
+        registration_url:registrationUrl||null,created_by:user.id,is_published:true
+      });
+      publishEventButton.disabled=false;
+      if(error){setEventStatus(`Could not publish event: ${error.message}`,'error');return}
+      eventForm.reset();
+      setEventStatus('Event published.','success');
+      await loadEvents();
+    });
+    window.addEventListener('awakening-language-change',async()=>{
+      if(!adminTools.classList.contains('hidden')){
+        await Promise.all([loadResources(),loadEvents(),loadJoinRequests()]);
+      }
+    });
     async function refreshAdminState(){const{data:{session}}=await supabase.auth.getSession();if(!session){adminTools.classList.add('hidden');loginForm.classList.remove('hidden');return false}const admin=await isCurrentUserAdmin();loginForm.classList.toggle('hidden',admin);adminTools.classList.toggle('hidden',!admin);if(!admin)setStatus('This account is signed in but is not approved as a site admin.','error');return admin}
     async function deleteResource(item){if(!window.confirm('Delete this resource and its uploaded file? This cannot be undone.'))return;if(item.storage_path){const{error:storageError}=await supabase.storage.from(BUCKET).remove([item.storage_path]);if(storageError){setStatus(`Could not delete the file: ${storageError.message}`,'error');return}}const{error}=await supabase.from('resources').delete().eq('id',item.id);setStatus(error?`File deleted, but resource record deletion failed: ${error.message}`:'Resource and file deleted.',error?'error':'success');await loadResources()}
-    loginForm.addEventListener('submit',async event=>{event.preventDefault();setStatus('Signing in…');const{error}=await supabase.auth.signInWithPassword({email:document.querySelector('#email').value,password:document.querySelector('#password').value});if(error){setStatus(`Sign-in failed: ${error.message}`,'error');return}if(await refreshAdminState()){setStatus('Signed in. You can now publish resources.','success');await loadResources();await loadJoinRequests()}});
+    loginForm.addEventListener('submit',async event=>{event.preventDefault();setStatus('Signing in…');const{error}=await supabase.auth.signInWithPassword({email:document.querySelector('#email').value,password:document.querySelector('#password').value});if(error){setStatus(`Sign-in failed: ${error.message}`,'error');return}if(await refreshAdminState()){setStatus('Signed in. You can now publish resources.','success');await loadResources();await loadJoinRequests();await loadEvents()}});
     resourceForm.addEventListener('submit',async event=>{event.preventDefault();const file=document.querySelector('#resourceFile').files[0];if(!file)return setStatus('Choose a PDF, PPTX, or DOCX file.','error');const extension=file.name.split('.').pop().toLowerCase();if(!Object.hasOwn(FILE_TYPES,extension))return setStatus('Only PDF, PPTX, and DOCX files are accepted.','error');if(!file.size||file.size>MAX_FILE_SIZE)return setStatus('The file must be greater than 0 bytes and no larger than 50 MB.','error');if(file.type&&file.type!==FILE_TYPES[extension])return setStatus('The selected file type does not match its extension.','error');publishButton.disabled=true;setStatus('Uploading file…');const{data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user||!(await isCurrentUserAdmin())){publishButton.disabled=false;return setStatus('Admin access is required to upload files.','error')}const id=crypto.randomUUID(),storagePath=`${user.id}/${id}.${extension}`;const{error:uploadError}=await supabase.storage.from(BUCKET).upload(storagePath,file,{contentType:FILE_TYPES[extension],cacheControl:'3600',upsert:false});if(uploadError){publishButton.disabled=false;return setStatus(`Upload failed: ${uploadError.message}`,'error')}const{error:insertError}=await supabase.from('resources').insert({id,kind:document.querySelector('#kind').value,title:document.querySelector('#title').value.trim(),description:document.querySelector('#description').value.trim()||null,resource_url:null,storage_path:storagePath,file_name:file.name,is_published:true});if(insertError){const{error:cleanupError}=await supabase.storage.from(BUCKET).remove([storagePath]);publishButton.disabled=false;return setStatus(`Could not publish resource: ${insertError.message}${cleanupError?' The uploaded file may need manual cleanup.':''}`,'error')}publishButton.disabled=false;resourceForm.reset();setStatus('File uploaded and published.','success');await loadResources()});
     document.querySelector('#logoutButton').addEventListener('click',async()=>{const{error}=await supabase.auth.signOut();setStatus(error?`Sign-out failed: ${error.message}`:'Signed out.',error?'error':'success');await refreshAdminState();await loadResources()});
-    supabase.auth.onAuthStateChange(()=>{window.setTimeout(async()=>{const admin=await refreshAdminState();await loadResources();if(admin)await loadJoinRequests()},0)});
-    const admin=await refreshAdminState();await loadResources();if(admin)await loadJoinRequests();
+    supabase.auth.onAuthStateChange(()=>{window.setTimeout(async()=>{const admin=await refreshAdminState();await loadResources();if(admin){await loadJoinRequests();await loadEvents()}},0)});
+    const admin=await refreshAdminState();await loadResources();if(admin){await loadJoinRequests();await loadEvents()}
   </script>
 </body>
 </html>
