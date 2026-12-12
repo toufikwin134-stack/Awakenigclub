@@ -79,6 +79,8 @@
               <div><label for="eventEndsAt">End date and time (optional)</label><input id="eventEndsAt" type="datetime-local"></div>
             </div>
             <label for="eventRegistrationUrl">Registration link (optional)</label><input id="eventRegistrationUrl" type="url" placeholder="https://">
+            <label for="eventImage">Event image (optional, max 2 MB)</label><input id="eventImage" type="file" accept="image/*">
+            <img id="eventImagePreview" class="event-image hidden" alt="">
             <button id="publishEventButton" type="submit">Publish event</button>
             <p id="eventStatus" class="status" role="status" aria-live="polite"></p>
           </form>
@@ -105,9 +107,10 @@
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
     const supabase = createClient('https://doyznzjijczovnzacyzo.supabase.co','sb_publishable_eidNFgVcBdzdzg5xClgcfQ_CUTA_HcU');
-    const BUCKET='club-resources',MAX_FILE_SIZE=50*1024*1024;
+    const BUCKET='club-resources',EVENT_IMAGE_BUCKET='event-images',MAX_FILE_SIZE=50*1024*1024,MAX_EVENT_IMAGE_SIZE=2*1024*1024;
     const FILE_TYPES={pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
-    const loginForm=document.querySelector('#loginForm'),adminTools=document.querySelector('#adminTools'),resourceForm=document.querySelector('#resourceForm'),status=document.querySelector('#status'),publishButton=document.querySelector('#publishButton'),joinRequestList=document.querySelector('#joinRequestList'),joinRequestStatus=document.querySelector('#joinRequestStatus'),eventForm=document.querySelector('#eventForm'),eventStatus=document.querySelector('#eventStatus'),adminEventList=document.querySelector('#adminEventList'),publishEventButton=document.querySelector('#publishEventButton');
+    const loginForm=document.querySelector('#loginForm'),adminTools=document.querySelector('#adminTools'),resourceForm=document.querySelector('#resourceForm'),status=document.querySelector('#status'),publishButton=document.querySelector('#publishButton'),joinRequestList=document.querySelector('#joinRequestList'),joinRequestStatus=document.querySelector('#joinRequestStatus'),eventForm=document.querySelector('#eventForm'),eventStatus=document.querySelector('#eventStatus'),adminEventList=document.querySelector('#adminEventList'),publishEventButton=document.querySelector('#publishEventButton'),eventImage=document.querySelector('#eventImage'),eventImagePreview=document.querySelector('#eventImagePreview');
+    let eventImagePreviewUrl=null;
     const t=window.awakeningLocale.translate;
     const lists={lesson:document.querySelector('#lessonList'),exam:document.querySelector('#examList'),presentation:document.querySelector('#presentationList')};
     function localizeMessage(message){if(t(message)!==message)return t(message);for(const prefix of ['Sign-in failed: ','Upload failed: ','Could not publish resource: ','Could not update request: ','Could not load join requests: ','Could not delete the file: ','File deleted, but resource record deletion failed: ','Could not publish event: ','Could not delete event: '])if(message.startsWith(prefix))return t(prefix)+message.slice(prefix.length);if(message==='Accepting request…')return `${t('Accepting')}${t(' request…')}`;if(message==='Rejecting request…')return `${t('Rejecting')}${t(' request…')}`;return message}
@@ -121,8 +124,8 @@
     function makeJoinRequestCard(request){const card=document.createElement('article');card.className='request';const name=document.createElement('h4');name.textContent=request.name;const email=document.createElement('p');email.textContent=request.email;const interest=document.createElement('p');interest.textContent=`${t('Interest: ')}${request.interest}`;const created=document.createElement('time');created.dateTime=request.created_at;created.textContent=window.awakeningLocale.formatDate(request.created_at,{dateStyle:'medium',timeStyle:'short'});const currentStatus=document.createElement('p');currentStatus.textContent=`${t('Status: ')}${t(request.status)}`;const id=document.createElement('p');id.textContent=`${t('ID: ')}${request.id}`;card.append(name,email,interest,currentStatus,created,id);if(request.status==='accepted'||request.status==='rejected'){const accepted=request.status==='accepted';const subject=accepted?'Your Awakening Club join request was accepted':'Your Awakening Club join request was not accepted';const body=accepted?`Hello ${request.name},\n\nYour request to join Awakening Club has been accepted. We look forward to seeing you at an upcoming meeting.\n\nAwakening Club`:`Hello ${request.name},\n\nThank you for your interest in Awakening Club. Unfortunately, we are unable to accept your request at this time.\n\nAwakening Club`;const link=document.createElement('a');link.href=`mailto:${encodeURIComponent(request.email)}?${new URLSearchParams({subject,body})}`;link.textContent=t('Email applicant');card.append(link)}const actions=document.createElement('div');actions.className='request-actions';if(request.status!=='accepted'&&request.status!=='rejected'){for(const[nextStatus,label]of[['accepted','Accept'],['rejected','Reject']]){const button=document.createElement('button');button.type='button';button.textContent=t(label);if(nextStatus==='rejected')button.className='reject';button.addEventListener('click',()=>updateJoinRequest(request.id,nextStatus,actions));actions.append(button)}}if(actions.childElementCount)card.append(actions);return card}
     async function loadJoinRequests(){joinRequestList.replaceChildren();setJoinRequestStatus('Loading join requests…');const{data,error}=await supabase.from('join_requests').select('id,name,email,interest,status,created_at').order('created_at',{ascending:false});if(error){setJoinRequestStatus(`Could not load join requests: ${error.message}`,'error');return}if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('No join requests yet.');joinRequestList.append(empty);setJoinRequestStatus();return}joinRequestList.replaceChildren(...data.map(makeJoinRequestCard));setJoinRequestStatus()}
     async function updateJoinRequest(id,nextStatus,actions){actions.querySelectorAll('button').forEach(button=>button.disabled=true);setJoinRequestStatus(`${nextStatus==='accepted'?'Accepting':'Rejecting'} request…`);const{error}=await supabase.from('join_requests').update({status:nextStatus}).eq('id',id);if(error){actions.querySelectorAll('button').forEach(button=>button.disabled=false);setJoinRequestStatus(`Could not update request: ${error.message}`,'error');return}await loadJoinRequests();setJoinRequestStatus(`Request ${nextStatus}.`,'success')}
-    function makeAdminEventCard(event){const card=document.createElement('article');card.className='request';const title=document.createElement('h4');title.textContent=event.title_en;const date=document.createElement('time');date.dateTime=event.starts_at;date.textContent=window.awakeningLocale.formatDate(event.starts_at,{dateStyle:'medium',timeStyle:'short'});const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent=t('Delete');remove.addEventListener('click',()=>deleteEvent(event.id));card.append(title,date,remove);return card}
-    async function loadEvents(){const{data,error}=await supabase.from('events').select('id,title_en,starts_at').order('starts_at',{ascending:true});if(error){adminEventList.replaceChildren();setEventStatus(`Could not load events.`,'error');return}setEventStatus();if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('No published events yet.');adminEventList.replaceChildren(empty);return}adminEventList.replaceChildren(...data.map(makeAdminEventCard))}
+    function makeAdminEventCard(event){const card=document.createElement('article');card.className='request';if(event.image_url){const image=document.createElement('img');image.className='event-image';image.src=event.image_url;image.alt=event.title_en;image.loading='lazy';card.append(image)}const title=document.createElement('h4');title.textContent=event.title_en;const date=document.createElement('time');date.dateTime=event.starts_at;date.textContent=window.awakeningLocale.formatDate(event.starts_at,{dateStyle:'medium',timeStyle:'short'});const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent=t('Delete');remove.addEventListener('click',()=>deleteEvent(event.id));card.append(title,date,remove);return card}
+    async function loadEvents(){const{data,error}=await supabase.from('events').select('id,title_en,starts_at,image_url').order('starts_at',{ascending:true});if(error){adminEventList.replaceChildren();setEventStatus(`Could not load events.`,'error');return}setEventStatus();if(!data.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('No published events yet.');adminEventList.replaceChildren(empty);return}adminEventList.replaceChildren(...data.map(makeAdminEventCard))}
     async function deleteEvent(id){if(!window.confirm(t('Delete this event? This cannot be undone.')))return;const{error}=await supabase.from('events').delete().eq('id',id);if(error){setEventStatus(`Could not delete event: ${error.message}`,'error');return}setEventStatus('Event deleted.','success');await loadEvents()}
     eventForm.addEventListener('submit',async event=>{
       event.preventDefault();
@@ -130,6 +133,7 @@
       const endValue=document.querySelector('#eventEndsAt').value;
       const end=endValue?new Date(endValue):null;
       const registrationUrl=document.querySelector('#eventRegistrationUrl').value.trim();
+      const imageFile=eventImage.files[0];
       const translations=['#eventTitleEn','#eventTitleFr','#eventTitleAr','#eventDescriptionEn','#eventDescriptionFr','#eventDescriptionAr'];
       if(translations.some(selector=>!document.querySelector(selector).value.trim())){
         setEventStatus('You must fill out all six translated title and description fields.','error');
@@ -137,6 +141,7 @@
       }
       if(end&&end<start){setEventStatus('End date and time must be after the start.','error');return}
       if(registrationUrl&&!/^https:\/\//i.test(registrationUrl)){setEventStatus('Enter a valid registration URL (https://).','error');return}
+      if(imageFile&&(!imageFile.type.startsWith('image/')||!imageFile.size||imageFile.size>MAX_EVENT_IMAGE_SIZE)){setEventStatus('Choose an image no larger than 2 MB.','error');return}
       publishEventButton.disabled=true;
       setEventStatus('Publishing event…');
       const{data:{user},error:userError}=await supabase.auth.getUser();
@@ -146,19 +151,63 @@
         return;
       }
       const value=id=>document.querySelector(id).value.trim()||null;
-      const{error}=await supabase.from('events').insert({
-        title_en:value('#eventTitleEn'),title_fr:value('#eventTitleFr'),title_ar:value('#eventTitleAr'),
-        description_en:value('#eventDescriptionEn'),description_fr:value('#eventDescriptionFr'),description_ar:value('#eventDescriptionAr'),
-        location_en:value('#eventLocationEn'),location_fr:value('#eventLocationFr'),location_ar:value('#eventLocationAr'),
-        starts_at:start.toISOString(),ends_at:end?end.toISOString():null,
-        registration_url:registrationUrl||null,created_by:user.id,is_published:true
-      });
-      publishEventButton.disabled=false;
-      if(error){setEventStatus(`Could not publish event: ${error.message}`,'error');return}
-      eventForm.reset();
-      setEventStatus('Event published.','success');
-      await loadEvents();
+      let imagePath=null,imageUploaded=false;
+      try{
+        if(imageFile){
+          imagePath=`${user.id}/${crypto.randomUUID()}`;
+          setEventStatus('Uploading event image…');
+          const{error:uploadError}=await supabase.storage.from(EVENT_IMAGE_BUCKET).upload(imagePath,imageFile,{contentType:imageFile.type,cacheControl:'3600',upsert:false});
+          if(uploadError)throw new Error(`Image upload failed: ${uploadError.message}`);
+          imageUploaded=true;
+        }
+        const imageUrl=imagePath?supabase.storage.from(EVENT_IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl:null;
+        const{error}=await supabase.from('events').insert({
+          title_en:value('#eventTitleEn'),title_fr:value('#eventTitleFr'),title_ar:value('#eventTitleAr'),
+          description_en:value('#eventDescriptionEn'),description_fr:value('#eventDescriptionFr'),description_ar:value('#eventDescriptionAr'),
+          location_en:value('#eventLocationEn'),location_fr:value('#eventLocationFr'),location_ar:value('#eventLocationAr'),
+          starts_at:start.toISOString(),ends_at:end?end.toISOString():null,image_url:imageUrl,
+          registration_url:registrationUrl||null,created_by:user.id,is_published:true
+        });
+        if(error){
+          let cleanupMessage='';
+          if(imagePath){const{error:cleanupError}=await supabase.storage.from(EVENT_IMAGE_BUCKET).remove([imagePath]);if(cleanupError)cleanupMessage=' The uploaded image may need manual cleanup.'}
+          setEventStatus(`Could not publish event: ${error.message}${cleanupMessage}`,'error');
+          return;
+        }
+        eventForm.reset();
+        if(eventImagePreviewUrl)URL.revokeObjectURL(eventImagePreviewUrl);
+        eventImagePreviewUrl=null;
+        eventImagePreview.removeAttribute('src');
+        eventImagePreview.alt='';
+        eventImagePreview.classList.add('hidden');
+        setEventStatus('Event published.','success');
+        await loadEvents();
+      }catch(error){
+        let cleanupMessage='';
+        if(imageUploaded){const{error:cleanupError}=await supabase.storage.from(EVENT_IMAGE_BUCKET).remove([imagePath]);if(cleanupError)cleanupMessage=' The uploaded image may need manual cleanup.'}
+        setEventStatus(`Could not publish event: ${error.message}${cleanupMessage}`,'error');
+      }finally{
+        publishEventButton.disabled=false;
+      }
     });
+    eventImage.addEventListener('change',()=>{
+      if(eventImagePreviewUrl)URL.revokeObjectURL(eventImagePreviewUrl);
+      eventImagePreviewUrl=null;
+      eventImagePreview.removeAttribute('src');
+      eventImagePreview.alt='';
+      eventImagePreview.classList.add('hidden');
+      const file=eventImage.files[0];
+      if(!file)return;
+      if(!file.type.startsWith('image/')||!file.size||file.size>MAX_EVENT_IMAGE_SIZE){
+        setEventStatus('Choose an image no larger than 2 MB.','error');
+        return;
+      }
+      eventImagePreviewUrl=URL.createObjectURL(file);
+      eventImagePreview.src=eventImagePreviewUrl;
+      eventImagePreview.alt=document.querySelector('#eventTitleEn').value.trim();
+      eventImagePreview.classList.remove('hidden');
+    });
+    document.querySelector('#eventTitleEn').addEventListener('input',event=>{eventImagePreview.alt=event.target.value.trim()});
     window.addEventListener('awakening-language-change',async()=>{
       if(!adminTools.classList.contains('hidden')){
         await Promise.all([loadResources(),loadEvents(),loadJoinRequests()]);

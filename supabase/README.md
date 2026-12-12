@@ -5,7 +5,7 @@
 ## One-time Supabase setup
 
 1. Open the Supabase project used by the site and go to **SQL Editor**.
-2. Copy the complete contents of [`setup.sql`](setup.sql) into a new query and click **Run**. It is safe to rerun on an existing project or the earlier link-based resource setup. It creates/upgrades the resource tables, public storage bucket, and row/storage policies. Join requests use the existing `public.join_requests` table permissions and RLS policies.
+2. Copy the complete contents of [`setup.sql`](setup.sql) into a new query and click **Run**. It is safe to rerun on an existing project or the earlier link-based resource setup. It creates/upgrades the resource tables, public storage buckets, and row/storage policies. The `event-images` bucket accepts images up to 2 MB. Join requests use the existing `public.join_requests` table permissions and RLS policies.
 3. Run [`events.sql`](events.sql) once after `setup.sql`. It adds the multilingual events table and its row-level security policies without changing existing data. Published events are public; only users already in `admin_users` can create or delete them.
 4. Go to **Authentication → Users** and create an email/password account for each administrator. Do not enable public sign-ups for this page.
 5. Copy an admin's user UUID, return to **SQL Editor**, and run this once for each admin (replace the example UUID):

@@ -81,6 +81,14 @@ function renderPublishedEvents() {
     const content = document.createElement('div');
     const title = document.createElement('h3');
     title.textContent = event[`title_${suffix}`] || event.title_en;
+    if (event.image_url) {
+      const image = document.createElement('img');
+      image.className = 'event-image';
+      image.src = event.image_url;
+      image.alt = title.textContent;
+      image.loading = 'lazy';
+      content.append(image);
+    }
     const description = document.createElement('p');
     description.textContent = event[`description_${suffix}`] || event.description_en;
     const location = document.createElement('p');
@@ -101,7 +109,7 @@ function renderPublishedEvents() {
   eventList.replaceChildren(fragment);
 }
 window.addEventListener('awakening-language-change', renderPublishedEvents);
-fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,registration_url&is_published=eq.true&order=starts_at.asc`, {
+fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,registration_url,image_url&is_published=eq.true&order=starts_at.asc`, {
   headers: { apikey: SB_KEY, Accept: 'application/json' }
 }).then(response => {
   if (!response.ok) throw new Error(`Event request failed: ${response.status}`);
