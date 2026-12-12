@@ -66,6 +66,7 @@ const t = window.awakeningLocale.translate;
 let publishedEvents = [];
 let eventsLoadState = 'loading';
 let eventsRequest = null;
+let eventRefreshTimer = null;
 const eventList = document.querySelector('.events');
 const eventStatus = document.querySelector('#eventsStatus');
 function renderPublishedEvents() {
@@ -83,10 +84,22 @@ function renderPublishedEvents() {
     eventStatus.textContent = t('No events yet. Check back soon.');
     return;
   }
+  const now = Date.now();
+  const visibleEvents = publishedEvents
+    .filter(event => event.ends_at
+      ? new Date(event.ends_at).getTime() > now
+      : new Date(event.starts_at).getTime() > now)
+    .sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
+  if (!visibleEvents.length) {
+    eventList.replaceChildren();
+    eventStatus.hidden = false;
+    eventStatus.textContent = t('No events yet. Check back soon.');
+    return;
+  }
   const language = window.awakeningLocale.getLanguage();
   const suffix = language === 'en' ? 'en' : language;
   const fragment = document.createDocumentFragment();
-  for (const event of publishedEvents) {
+  for (const event of visibleEvents) {
     const row = document.createElement('article');
     row.className = 'ev';
     const time = document.createElement('time');
@@ -109,7 +122,14 @@ function renderPublishedEvents() {
     description.textContent = event[`description_${suffix}`] || event.description_en;
     const location = document.createElement('p');
     location.textContent = event[`location_${suffix}`] || event.location_en || t('Location to be announced');
-    content.append(title, description, location);
+    content.append(title);
+    if (new Date(event.starts_at).getTime() <= now) {
+      const happeningNow = document.createElement('span');
+      happeningNow.className = 'tag';
+      happeningNow.textContent = t('Happening now');
+      content.append(happeningNow);
+    }
+    content.append(description, location);
     row.append(time, content);
     if (event.registration_url) {
       const registration = document.createElement('a');
@@ -124,19 +144,27 @@ function renderPublishedEvents() {
   }
   eventList.replaceChildren(fragment);
   eventStatus.hidden = true;
+  clearTimeout(eventRefreshTimer);
+  const nextChange = publishedEvents
+    .flatMap(event => [event.starts_at, event.ends_at])
+    .map(date => new Date(date).getTime())
+    .filter(date => date > now)
+    .sort((a, b) => a - b)[0];
+  if (nextChange) eventRefreshTimer = setTimeout(renderPublishedEvents, Math.min(nextChange - now, 2147483647));
 }
 window.addEventListener('awakening-language-change', renderPublishedEvents);
 function loadPublishedEvents() {
   if (eventsRequest) return eventsRequest;
   eventsLoadState = 'loading';
   renderPublishedEvents();
-  eventsRequest = fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,registration_url,image_url&is_published=eq.true&order=starts_at.asc`, {
+  clearTimeout(eventRefreshTimer);
+  eventsRequest = fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,ends_at,registration_url,image_url&is_published=eq.true&order=starts_at.asc`, {
     headers: { apikey: SB_KEY, Accept: 'application/json' }
   }).then(response => {
     if (!response.ok) throw new Error(`Event request failed: ${response.status}`);
     return response.json();
   }).then(events => {
-    publishedEvents = events.filter(event => new Date(event.starts_at) >= new Date());
+    publishedEvents = events;
     eventsLoadState = 'loaded';
     renderPublishedEvents();
   }).catch(error => {
