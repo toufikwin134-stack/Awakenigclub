@@ -124,6 +124,20 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'event-images',
+  'event-images',
+  true,
+  2097152,
+  array['image/*']
+)
+on conflict (id) do update set
+  name = excluded.name,
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
 drop policy if exists "Admins can upload club resource files" on storage.objects;
 create policy "Admins can upload club resource files"
   on storage.objects for insert to authenticated
@@ -137,6 +151,20 @@ drop policy if exists "Admins can delete club resource files" on storage.objects
 create policy "Admins can delete club resource files"
   on storage.objects for delete to authenticated
   using (bucket_id = 'club-resources' and (select public.is_site_admin()));
+
+drop policy if exists "Admins can upload event images" on storage.objects;
+create policy "Admins can upload event images"
+  on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'event-images'
+    and (select public.is_site_admin())
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+
+drop policy if exists "Admins can delete event images" on storage.objects;
+create policy "Admins can delete event images"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'event-images' and (select public.is_site_admin()));
 
 commit;
 

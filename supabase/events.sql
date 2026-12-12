@@ -19,10 +19,14 @@ create table if not exists public.events (
   registration_url text check (
     registration_url is null or registration_url ~ '^https://[^[:space:]]+$'
   ),
+  image_url text,
   is_published boolean not null default true,
   created_by uuid not null default auth.uid() references auth.users (id),
   created_at timestamptz not null default now()
 );
+
+alter table public.events
+  add column if not exists image_url text;
 
 create index if not exists events_published_starts_at_idx
   on public.events (starts_at)

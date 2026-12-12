@@ -142,3 +142,12 @@ td {
 .theme-toggle:hover {
   background: rgb(255 255 255 / 12%);
 }
+
+.event-image {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
