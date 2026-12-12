@@ -48,7 +48,7 @@ html[dir=rtl] body{font-family:'Noto Sans Arabic',sans-serif;text-align:right}ht
 <main>
 <section id="about"><div class="wrap about"><div><h2 class="title">A club for students who want more from campus</h2><p class="lead">Awakening Club is a student-run community where you can pick up new skills, have a good time and practise talking to people. You don’t need experience. You only need to show up.</p></div><div><p class="lead">We run sessions every week, mix first-years with final-years, and keep every event open to all faculties.</p><div class="stats"><div><b>3</b><span>programmes</span></div><div><b>Weekly</b><span>meetings</span></div><div><b>All</b><span>faculties welcome</span></div></div></div></div></section>
 <section id="pillars" style="padding-top:0"><div class="wrap"><h2 class="title">Learn. Enjoy. Speak up.</h2><div class="pillars"><article class="pillar"><h3>Learn</h3><p>Build skills that your lectures don’t cover.</p><ul><li>Study circles and peer tutoring</li><li>Workshops on CVs, research and public speaking</li></ul></article><article class="pillar"><h3>Entertain</h3><p>Take a break with people who like the same things you do.</p><ul><li>Game nights and tournaments</li><li>Talent shows and open mic</li><li>Seasonal socials</li></ul></article><article class="pillar"><h3>Communicate</h3><p>Get comfortable saying what you think.</p><ul><li>Debate and discussion sessions</li><li>Language exchange tables</li><li>Presentation practice</li></ul></article></div></div></section>
-<section id="events" style="padding-top:0"><div class="wrap"><h2 class="title">This month</h2><p class="lead">Sample schedule. Dates and rooms are confirmed in our member group.</p><div class="events"><div class="ev"><time>Week 1</time><div><h3>Study circle: exam preparation</h3><p>Small groups, one mentor per table.</p></div><span class="tag">Learn</span></div><div class="ev"><time>Week 2</time><div><h3>Open mic and talent night</h3><p>Perform, watch or help backstage.</p></div><span class="tag">Entertain</span></div><div class="ev"><time>Week 3</time><div><h3>Debate: technology on campus</h3><p>Pick a side on the day. No prep needed.</p></div><span class="tag">Communicate</span></div><div class="ev"><time>Week 4</time><div><h3>Members’ social and game night</h3><p>Bring a friend who hasn’t joined yet.</p></div><span class="tag">Entertain</span></div></div></div></section>
+<section id="events" style="padding-top:0"><div class="wrap"><h2 class="title">Upcoming events</h2><p class="lead" id="eventsStatus" role="status" aria-live="polite">Loading events…</p><div class="events"></div></div></section>
 <section id="resources" style="padding-top:0"><div class="wrap"><div class="resources-promo"><div><h2>Lessons, Exams &amp; Presentations</h2><p>Browse study lessons, past exams, and presentations shared by the club. Members can access and download resources anytime.</p></div><a class="button" href="resources.html">Explore resources</a></div></div></section>
 <section class="joinsec" id="join"><div class="wrap joingrid"><div><h2 class="title">Join Awakening Club</h2><p class="lead">Tell us who you are and what you’d like to try. We’ll reply with the next meeting time.</p><p class="follow">Follow what we’re up to</p><div class="social"><a href="https://www.instagram.com/awakeningclubreli" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/share/1AP4HkN97i" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@awakeningclub02" target="_blank" rel="noopener">TikTok</a><a href="mailto:awakeningclub02@gmail.com">Email</a></div></div><div><form id="joinForm"><div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div><label for="n">Full name</label><input id="n" required autocomplete="name"><label for="e">Student email</label><input id="e" type="email" required autocomplete="email"><label for="i">What interests you most?</label><select id="i"><option value="German">German</option><option value="Speaking">Speaking</option><option value="Research and debate">Research and debate</option><option value="Movies">Movies</option><option value="Asian cultures">Asian cultures</option></select><button class="button" type="submit">Send my request</button><p class="privacy-note">We use your name, email and interest only to handle your club request. Club admins can see them. To delete your data, email awakeningclub02@gmail.com.</p><p class="note" id="msg" role="status">This opens your email app with your details filled in.</p></form></div></div></section>
 </main>
@@ -63,10 +63,26 @@ const msg = document.querySelector('#msg');
 msg.textContent = '';
 const t = window.awakeningLocale.translate;
 
-let publishedEvents = null;
+let publishedEvents = [];
+let eventsLoadState = 'loading';
+let eventsRequest = null;
 const eventList = document.querySelector('.events');
+const eventStatus = document.querySelector('#eventsStatus');
 function renderPublishedEvents() {
-  if (!publishedEvents || !publishedEvents.length) return;
+  if (eventsLoadState !== 'loaded') {
+    eventList.replaceChildren();
+    eventStatus.hidden = false;
+    eventStatus.textContent = t(eventsLoadState === 'error'
+      ? 'Events could not be loaded. Please try again later.'
+      : 'Loading events…');
+    return;
+  }
+  if (!publishedEvents.length) {
+    eventList.replaceChildren();
+    eventStatus.hidden = false;
+    eventStatus.textContent = t('No events yet. Check back soon.');
+    return;
+  }
   const language = window.awakeningLocale.getLanguage();
   const suffix = language === 'en' ? 'en' : language;
   const fragment = document.createDocumentFragment();
@@ -107,17 +123,35 @@ function renderPublishedEvents() {
     fragment.append(row);
   }
   eventList.replaceChildren(fragment);
+  eventStatus.hidden = true;
 }
 window.addEventListener('awakening-language-change', renderPublishedEvents);
-fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,registration_url,image_url&is_published=eq.true&order=starts_at.asc`, {
-  headers: { apikey: SB_KEY, Accept: 'application/json' }
-}).then(response => {
-  if (!response.ok) throw new Error(`Event request failed: ${response.status}`);
-  return response.json();
-}).then(events => {
-  publishedEvents = events.filter(event => new Date(event.starts_at) >= new Date());
+function loadPublishedEvents() {
+  if (eventsRequest) return eventsRequest;
+  eventsLoadState = 'loading';
   renderPublishedEvents();
-}).catch(error => console.error('Could not load published events.', error));
+  eventsRequest = fetch(`${SB_URL}/rest/v1/events?select=title_en,title_fr,title_ar,description_en,description_fr,description_ar,location_en,location_fr,location_ar,starts_at,registration_url,image_url&is_published=eq.true&order=starts_at.asc`, {
+    headers: { apikey: SB_KEY, Accept: 'application/json' }
+  }).then(response => {
+    if (!response.ok) throw new Error(`Event request failed: ${response.status}`);
+    return response.json();
+  }).then(events => {
+    publishedEvents = events.filter(event => new Date(event.starts_at) >= new Date());
+    eventsLoadState = 'loaded';
+    renderPublishedEvents();
+  }).catch(error => {
+    eventsLoadState = 'error';
+    renderPublishedEvents();
+    console.error('Could not load published events.', error);
+  }).finally(() => {
+    eventsRequest = null;
+  });
+  return eventsRequest;
+}
+loadPublishedEvents();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') loadPublishedEvents();
+});
 
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
